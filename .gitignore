@@ -2,3 +2,6 @@
 __pycache__/
 .ipynb_checkpoints/
 .DS_Store
+mlflow.db
+mlruns/
+.pytest_cache/
