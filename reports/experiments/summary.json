@@ -607,7 +607,7 @@
  "card": {
   "version": "v1",
   "trained": "2026-11-09",
-  "git_commit": "97a123f",
+  "git_commit": "a181e64",
   "data": "data/features/initial.parquet",
   "data_md5": "bec7205adc96457f1b27cb8da6a2cbcd",
   "train_rows": 7954,
