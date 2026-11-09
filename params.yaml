@@ -2,3 +2,8 @@ split:
   seed: 42
   initial_share: 0.6
   n_batches: 4
+train:
+  seed: 42
+  test_share: 0.2
+  n_folds: 5
+  select_tolerance: 0.02

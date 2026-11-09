@@ -35,3 +35,65 @@ stages:
     outs:
       - reports/quality/quality_report.json:
           cache: false
+
+  features:
+    cmd: python src/features.py
+    deps:
+      - data/initial
+      - data/incoming
+      - src/features.py
+      - src/check_quality.py
+      - src/eda.py
+      - src/eda_initial.py
+    outs:
+      - data/features/initial.parquet
+      - data/features/batch_01.parquet
+      - data/features/batch_02.parquet
+      - data/features/batch_03.parquet
+      - data/features/batch_04.parquet
+      - data/features/features_info.json:
+          cache: false
+
+  train:
+    cmd: python src/train.py
+    deps:
+      - data/features/initial.parquet
+      - src/features.py
+      - src/train.py
+    params:
+      - train
+    outs:
+      - data/features/split.csv
+      - models/model_v1.joblib
+      - models/model_v1.json:
+          cache: false
+      - reports/experiments/figures:
+          cache: false
+      - reports/experiments/experiments.csv:
+          cache: false
+      - reports/experiments/regularization_path.csv:
+          cache: false
+      - reports/experiments/feature_ablation.csv:
+          cache: false
+      - reports/experiments/hgb_grid.csv:
+          cache: false
+    metrics:
+      - reports/experiments/summary.json:
+          cache: false
+
+  details:
+    cmd: python src/pr3_details.py
+    deps:
+      - data/features/initial.parquet
+      - data/features/split.csv
+      - data/initial
+      - models/model_v1.json
+      - models/model_v1.joblib
+      - reports/experiments/experiments.csv
+      - src/pr3_details.py
+      - src/train.py
+    params:
+      - train
+    metrics:
+      - reports/experiments/details.json:
+          cache: false

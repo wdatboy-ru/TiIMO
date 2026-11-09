@@ -1,0 +1,252 @@
+{
+ "train_exp_groups": {
+  "-1": 70,
+  "0": 254,
+  "1": 1172,
+  "2": 1972,
+  "3": 1618,
+  "4": 1067,
+  "5": 1250,
+  "6": 551
+ },
+ "train_median_salary": 80983.99999999999,
+ "pr2_with_salary": 9944,
+ "dq3_dropped_with_salary": 1,
+ "lasso": {
+  "0.001": {
+   "nonzero": {
+    "years_code": 0.1086,
+    "age": -0.008,
+    "edu_level": 0.0227,
+    "org_size_log": 0.0514,
+    "remote": 0.0228,
+    "manager": 0.0091,
+    "n_languages": -0.0086,
+    "lang_go": 0.0211,
+    "lang_bash": 0.0145,
+    "lang_php": -0.023,
+    "exp_early": 0.0794,
+    "exp_late": -0.0663,
+    "manager_senior": 0.0021,
+    "coding_before_work": -0.0279,
+    "country_index": 0.2625,
+    "role_group_Архитектор": 0.0358,
+    "role_group_Данные и ИИ": 0.0235,
+    "role_group_Десктоп/встраиваемые/игры": -0.0123,
+    "role_group_Другое": -0.0063,
+    "role_group_Руководитель": 0.0691,
+    "role_group_Фронтенд/мобайл": -0.01
+   },
+   "zero": [
+    "work_exp",
+    "role_group_DevOps/облака/ИБ",
+    "role_group_Бэкенд/фулстек",
+    "role_group_Тестирование"
+   ]
+  },
+  "0.00316": {
+   "nonzero": {
+    "years_code": 0.0379,
+    "edu_level": 0.0214,
+    "org_size_log": 0.0503,
+    "remote": 0.0219,
+    "manager": 0.0111,
+    "n_languages": -0.0037,
+    "lang_go": 0.0192,
+    "lang_bash": 0.0117,
+    "lang_php": -0.0222,
+    "exp_early": 0.0941,
+    "exp_late": -0.0168,
+    "manager_senior": 0.0046,
+    "country_index": 0.2605,
+    "role_group_Руководитель": 0.0049
+   },
+   "zero": [
+    "work_exp",
+    "age",
+    "coding_before_work",
+    "role_group_DevOps/облака/ИБ",
+    "role_group_Архитектор",
+    "role_group_Бэкенд/фулстек",
+    "role_group_Данные и ИИ",
+    "role_group_Десктоп/встраиваемые/игры",
+    "role_group_Другое",
+    "role_group_Тестирование",
+    "role_group_Фронтенд/мобайл"
+   ]
+  },
+  "0.0316": {
+   "nonzero": {
+    "years_code": 0.0116,
+    "org_size_log": 0.0305,
+    "lang_php": -0.001,
+    "exp_early": 0.0883,
+    "country_index": 0.2435
+   },
+   "zero": [
+    "work_exp",
+    "age",
+    "edu_level",
+    "remote",
+    "manager",
+    "n_languages",
+    "lang_go",
+    "lang_bash",
+    "exp_late",
+    "manager_senior",
+    "coding_before_work",
+    "role_group_DevOps/облака/ИБ",
+    "role_group_Архитектор",
+    "role_group_Бэкенд/фулстек",
+    "role_group_Данные и ИИ",
+    "role_group_Десктоп/встраиваемые/игры",
+    "role_group_Другое",
+    "role_group_Руководитель",
+    "role_group_Тестирование",
+    "role_group_Фронтенд/мобайл"
+   ]
+  },
+  "0.1": {
+   "nonzero": {
+    "exp_early": 0.0409,
+    "country_index": 0.1929
+   },
+   "zero": [
+    "work_exp",
+    "years_code",
+    "age",
+    "edu_level",
+    "org_size_log",
+    "remote",
+    "manager",
+    "n_languages",
+    "lang_go",
+    "lang_bash",
+    "lang_php",
+    "exp_late",
+    "manager_senior",
+    "coding_before_work",
+    "role_group_DevOps/облака/ИБ",
+    "role_group_Архитектор",
+    "role_group_Бэкенд/фулстек",
+    "role_group_Данные и ИИ",
+    "role_group_Десктоп/встраиваемые/игры",
+    "role_group_Другое",
+    "role_group_Руководитель",
+    "role_group_Тестирование",
+    "role_group_Фронтенд/мобайл"
+   ]
+  }
+ },
+ "pc_corr_with_target": [
+  0.457,
+  -0.125,
+  0.149,
+  0.239,
+  -0.21,
+  0.148,
+  -0.201,
+  0.038,
+  0.245,
+  0.296,
+  0.119,
+  0.009,
+  -0.003,
+  -0.029
+ ],
+ "pc_top_loadings": {
+  "PC1": {
+   "work_exp": 0.46,
+   "years_code": 0.446,
+   "age": 0.431,
+   "exp_late": 0.43,
+   "exp_early": 0.358
+  },
+  "PC2": {
+   "manager": 0.668,
+   "manager_senior": 0.643,
+   "lang_php": 0.162,
+   "country_index": 0.151,
+   "org_size_log": 0.139
+  },
+  "PC3": {
+   "n_languages": 0.646,
+   "lang_bash": 0.504,
+   "lang_go": 0.409,
+   "lang_php": 0.228,
+   "country_index": 0.192
+  },
+  "PC10": {
+   "country_index": 0.677,
+   "org_size_log": 0.467,
+   "edu_level": 0.335,
+   "coding_before_work": 0.291,
+   "remote": 0.253
+  }
+ },
+ "country_index_loadings": {
+  "PC10": 0.677,
+  "PC7": 0.461,
+  "PC9": 0.366,
+  "PC6": 0.22
+ },
+ "cum_ratio": [
+  0.2629,
+  0.3737,
+  0.4727,
+  0.5507,
+  0.6197,
+  0.6789,
+  0.7349,
+  0.7882,
+  0.8377,
+  0.8827,
+  0.9141,
+  0.9419,
+  0.958,
+  0.9691,
+  0.9777,
+  0.9834,
+  0.9877,
+  0.9912,
+  0.9939,
+  0.9964,
+  0.9985,
+  0.9996,
+  1.0,
+  1.0,
+  1.0
+ ],
+ "ape_mean": 0.697,
+ "ape_median": 0.257,
+ "ape_by_income": {
+  "1000-10000": {
+   "n": 500,
+   "mape": 6.212,
+   "share_of_total": 0.56
+  },
+  "10000-30000": {
+   "n": 704,
+   "mape": 0.671,
+   "share_of_total": 0.085
+  },
+  "30000-100000": {
+   "n": 3815,
+   "mape": 0.298,
+   "share_of_total": 0.205
+  },
+  "100000-1000001": {
+   "n": 2935,
+   "mape": 0.282,
+   "share_of_total": 0.149
+  }
+ },
+ "hgb_vs_ridge_by_fold": [
+  617.9,
+  1629.1,
+  814.9,
+  672.5,
+  1534.0
+ ],
+ "model_size_kb": 390.1
+}

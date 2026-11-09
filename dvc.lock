@@ -84,3 +84,165 @@ stages:
       hash: md5
       md5: 786b2172fc89885f0d0b410bb70ec6c6
       size: 3567
+  features:
+    cmd: python src/features.py
+    deps:
+    - path: data/incoming
+      hash: md5
+      md5: d20227ebe019974c64a469896a2b5146.dir
+      size: 54977303
+      nfiles: 4
+    - path: data/initial
+      hash: md5
+      md5: 5973d42e9720769bb1d8c59c7169c6ae.dir
+      size: 82129815
+      nfiles: 1
+    - path: src/check_quality.py
+      hash: md5
+      md5: 04e8f08ea4e698c36fc840d18700b3f5
+      size: 4787
+    - path: src/eda.py
+      hash: md5
+      md5: 81879ee0a06e64e1d23a0954936b8a2e
+      size: 8610
+    - path: src/eda_initial.py
+      hash: md5
+      md5: 63d362e8f3fabceb80cb3328cdd6f0ae
+      size: 21644
+    - path: src/features.py
+      hash: md5
+      md5: d3710671d3d63bfd57be5d95dd3fde81
+      size: 8114
+    outs:
+    - path: data/features/batch_01.parquet
+      hash: md5
+      md5: cc5adaeb065e7e23a34ef7d7036fe9f9
+      size: 39642
+    - path: data/features/batch_02.parquet
+      hash: md5
+      md5: 5201315e542b272b2050dc0eb263a304
+      size: 40219
+    - path: data/features/batch_03.parquet
+      hash: md5
+      md5: de1867a4d94adc27ba40c338836ef14f
+      size: 39845
+    - path: data/features/batch_04.parquet
+      hash: md5
+      md5: ea8c894fe78e3a48cedf4ca807afe7df
+      size: 40404
+    - path: data/features/features_info.json
+      hash: md5
+      md5: 05aad5c0e1bcf10bf920035bfb10f166
+      size: 1403
+    - path: data/features/initial.parquet
+      hash: md5
+      md5: bec7205adc96457f1b27cb8da6a2cbcd
+      size: 172590
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/features/initial.parquet
+      hash: md5
+      md5: bec7205adc96457f1b27cb8da6a2cbcd
+      size: 172590
+    - path: src/features.py
+      hash: md5
+      md5: d3710671d3d63bfd57be5d95dd3fde81
+      size: 8114
+    - path: src/train.py
+      hash: md5
+      md5: 6d5e081036fa7b16f64bc675c1898628
+      size: 19960
+    params:
+      params.yaml:
+        train:
+          seed: 42
+          test_share: 0.2
+          n_folds: 5
+          select_tolerance: 0.02
+    outs:
+    - path: data/features/split.csv
+      hash: md5
+      md5: 9cbb498827a87ef8783c2665823a9735
+      size: 114579
+    - path: models/model_v1.joblib
+      hash: md5
+      md5: ee35a41617e3442d5c7caff450de610c
+      size: 399442
+    - path: models/model_v1.json
+      hash: md5
+      md5: 468c4c1ca8122b77d36dfa397186a341
+      size: 1276
+    - path: reports/experiments/experiments.csv
+      hash: md5
+      md5: e5a24bc7a554869b5a467716266a9af4
+      size: 3796
+    - path: reports/experiments/feature_ablation.csv
+      hash: md5
+      md5: 2223dbf2557cda7bbb29b3034196f940
+      size: 1043
+    - path: reports/experiments/figures
+      hash: md5
+      md5: 5014163dffabd84bb85bb316f6130c2e.dir
+      size: 521613
+      nfiles: 5
+    - path: reports/experiments/hgb_grid.csv
+      hash: md5
+      md5: df31ae6267c27f09d961fe14549d1cb7
+      size: 2623
+    - path: reports/experiments/regularization_path.csv
+      hash: md5
+      md5: 9797db6f4fa18ecf19ba299eb94b9fbb
+      size: 1010
+    - path: reports/experiments/summary.json
+      hash: md5
+      md5: b105f071c3346c418bc3fc6473ed5171
+      size: 13156
+  details:
+    cmd: python src/pr3_details.py
+    deps:
+    - path: data/features/initial.parquet
+      hash: md5
+      md5: bec7205adc96457f1b27cb8da6a2cbcd
+      size: 172590
+    - path: data/features/split.csv
+      hash: md5
+      md5: 9cbb498827a87ef8783c2665823a9735
+      size: 114579
+    - path: data/initial
+      hash: md5
+      md5: 5973d42e9720769bb1d8c59c7169c6ae.dir
+      size: 82129815
+      nfiles: 1
+    - path: models/model_v1.joblib
+      hash: md5
+      md5: ee35a41617e3442d5c7caff450de610c
+      size: 399442
+    - path: models/model_v1.json
+      hash: md5
+      md5: 468c4c1ca8122b77d36dfa397186a341
+      size: 1276
+    - path: reports/experiments/experiments.csv
+      hash: md5
+      md5: e5a24bc7a554869b5a467716266a9af4
+      size: 3796
+    - path: src/pr3_details.py
+      hash: md5
+      md5: cb3cd04d152c50c017c2cb52350cd85b
+      size: 4998
+    - path: src/train.py
+      hash: md5
+      md5: 6d5e081036fa7b16f64bc675c1898628
+      size: 19960
+    params:
+      params.yaml:
+        train:
+          seed: 42
+          test_share: 0.2
+          n_folds: 5
+          select_tolerance: 0.02
+    outs:
+    - path: reports/experiments/details.json
+      hash: md5
+      md5: 09b635c016388e8cab75d5150c07b033
+      size: 5103
