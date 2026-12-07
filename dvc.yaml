@@ -97,3 +97,39 @@ stages:
     metrics:
       - reports/experiments/details.json:
           cache: false
+
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+      - data/features/initial.parquet
+      - data/features/batch_01.parquet
+      - data/features/batch_02.parquet
+      - data/features/batch_03.parquet
+      - data/features/batch_04.parquet
+      - data/features/split.csv
+      - data/initial
+      - data/incoming
+      - models/model_v1.joblib
+      - models/model_v1.json
+      - src/evaluate.py
+      - src/quality.py
+      - src/features.py
+      - src/train.py
+    params:
+      - evaluate
+      - train
+    outs:
+      - data/demo/corrupted_batch.csv
+      - reports/evaluation/figures:
+          cache: false
+      - reports/evaluation/test_models.csv:
+          cache: false
+      - reports/evaluation/slices.csv:
+          cache: false
+      - reports/evaluation/importance.csv:
+          cache: false
+      - reports/evaluation/batches.csv:
+          cache: false
+    metrics:
+      - reports/evaluation/metrics.json:
+          cache: false

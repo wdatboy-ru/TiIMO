@@ -246,3 +246,126 @@ stages:
       hash: md5
       md5: 09b635c016388e8cab75d5150c07b033
       size: 5103
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: data/features/batch_01.parquet
+      hash: md5
+      md5: cc5adaeb065e7e23a34ef7d7036fe9f9
+      size: 39642
+    - path: data/features/batch_02.parquet
+      hash: md5
+      md5: 5201315e542b272b2050dc0eb263a304
+      size: 40219
+    - path: data/features/batch_03.parquet
+      hash: md5
+      md5: de1867a4d94adc27ba40c338836ef14f
+      size: 39845
+    - path: data/features/batch_04.parquet
+      hash: md5
+      md5: ea8c894fe78e3a48cedf4ca807afe7df
+      size: 40404
+    - path: data/features/initial.parquet
+      hash: md5
+      md5: bec7205adc96457f1b27cb8da6a2cbcd
+      size: 172590
+    - path: data/features/split.csv
+      hash: md5
+      md5: 9cbb498827a87ef8783c2665823a9735
+      size: 114579
+    - path: data/incoming
+      hash: md5
+      md5: d20227ebe019974c64a469896a2b5146.dir
+      size: 54977303
+      nfiles: 4
+    - path: data/initial
+      hash: md5
+      md5: 5973d42e9720769bb1d8c59c7169c6ae.dir
+      size: 82129815
+      nfiles: 1
+    - path: models/model_v1.joblib
+      hash: md5
+      md5: ee35a41617e3442d5c7caff450de610c
+      size: 399442
+    - path: models/model_v1.json
+      hash: md5
+      md5: e6b0a2a5a8c1f8a84ef5f281a9486d52
+      size: 1276
+    - path: src/evaluate.py
+      hash: md5
+      md5: e502de61b2076a4b44a8ea7f1dc61b8b
+      size: 29331
+    - path: src/features.py
+      hash: md5
+      md5: d3710671d3d63bfd57be5d95dd3fde81
+      size: 8114
+    - path: src/quality.py
+      hash: md5
+      md5: f3cf27a97b87de604100e1f73b16dee9
+      size: 5157
+    - path: src/train.py
+      hash: md5
+      md5: 6d5e081036fa7b16f64bc675c1898628
+      size: 19960
+    params:
+      params.yaml:
+        evaluate:
+          seed: 42
+          n_boot: 1000
+          accept:
+            mae_max: 35000
+            gain_vs_rule_min: 0.1
+            r2_log_min: 0.5
+            medape_max: 0.3
+          band:
+          - 0.1
+          - 0.9
+          batches:
+            mae_growth_max: 0.1
+            bias_range:
+            - 0.9
+            - 1.1
+            psi_warn: 0.1
+            psi_retrain: 0.25
+          psi_features:
+          - country
+          - work_exp
+          - years_code
+          - org_size_log
+          - remote
+          - age
+        train:
+          seed: 42
+          test_share: 0.2
+          n_folds: 5
+          select_tolerance: 0.02
+    outs:
+    - path: data/demo/corrupted_batch.csv
+      hash: md5
+      md5: 544a574eb51586c33eff7a28d92c913f
+      size: 1096261
+    - path: reports/evaluation/batches.csv
+      hash: md5
+      md5: 1e52a8baf0c56f24276e18b3cf1de55a
+      size: 1972
+    - path: reports/evaluation/figures
+      hash: md5
+      md5: 1fc458552f7fb5ecfa360297e7cbaeaf.dir
+      size: 592583
+      nfiles: 5
+    - path: reports/evaluation/importance.csv
+      hash: md5
+      md5: 91bb4596a507961dc0fb50fd8286bcc0
+      size: 883
+    - path: reports/evaluation/metrics.json
+      hash: md5
+      md5: 6536b5c43995f06f9e039395f98f8756
+      size: 29831
+    - path: reports/evaluation/slices.csv
+      hash: md5
+      md5: c8097ba2f3d0621deba391d20090a1c7
+      size: 4128
+    - path: reports/evaluation/test_models.csv
+      hash: md5
+      md5: 1170c7d161c56e0f84bd7b859caf373d
+      size: 1206
