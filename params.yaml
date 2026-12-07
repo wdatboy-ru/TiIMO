@@ -7,3 +7,20 @@ train:
   test_share: 0.2
   n_folds: 5
   select_tolerance: 0.02
+# ПР4: протокол оценки, записан до расчетов на тестовой выборке
+evaluate:
+  seed: 42
+  n_boot: 1000
+  # пороги приемки (требование M-01)
+  accept:
+    mae_max: 35000          # MAE на тесте, USD
+    gain_vs_rule_min: 0.10  # выигрыш по MAE у правила «медиана страны»
+    r2_log_min: 0.50        # R2 по log10 дохода
+    medape_max: 0.30        # медианная относительная ошибка
+  band: [0.10, 0.90]        # «вилка» прогноза: квантили остатков на кросс-валидации
+  batches:
+    mae_growth_max: 0.10    # допустимый рост MAE на порции относительно теста
+    bias_range: [0.90, 1.10] # медиана отношения факт / прогноз
+    psi_warn: 0.10
+    psi_retrain: 0.25
+  psi_features: [country, work_exp, years_code, org_size_log, remote, age]
