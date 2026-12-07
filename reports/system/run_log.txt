@@ -1,0 +1,22 @@
+хранилище готово: /Users/wdatboy/Documents/ТиИМО/IT_Salary_PCA/data/system/system.db | анкет исходной части: 9943
+{"batch": "batch_01", "status": "принята", "rows": 2595, "with_salary": 1625, "duration_s": 0.27, "model": "v1", "alerts": 0}
+real 1,90
+ok reports/system/figures/dashboard_batch_01.png загрузка панели, с: 1.89
+{"batch": "batch_02", "status": "принята", "rows": 2626, "with_salary": 1633, "duration_s": 0.28, "model": "v1", "alerts": 0}
+real 1,96
+ok reports/system/figures/dashboard_batch_02.png загрузка панели, с: 0.88
+{"batch": "batch_03", "status": "принята", "rows": 2633, "with_salary": 1650, "duration_s": 0.28, "model": "v1", "alerts": 0, "retrain": {"version": "v2", "decision": "заменяет действующую", "reason": "плановое: 4908 новых размеченных анкет"}}
+real 4,87
+ok reports/system/figures/dashboard_batch_03.png загрузка панели, с: 0.88
+{"batch": "corrupted_batch", "status": "отклонена", "message": "Q2: пустых 0, повторов 2, уже загружены 3; Q6: доля неизвестных категорий больше 5%: {'RemoteWork': 0.084}"}
+real 1,65
+{"batch": "batch_04", "status": "принята", "rows": 2617, "with_salary": 1679, "duration_s": 0.3, "model": "v2", "alerts": 0}
+real 1,94
+ok reports/system/figures/dashboard_batch_04.png загрузка панели, с: 0.88
+ok reports/system/figures/dashboard_batch_04_bottom.png загрузка панели, с: 0.88
+до повтора {'raw_ids': 4919, 'records': 2617, 'predictions': 2617, 'kpi_history': 19, 'country_kpi': 93, 'monitoring': 14}
+{"batch": "batch_04", "status": "принята", "rows": 2617, "with_salary": 1679, "duration_s": 0.27, "model": "v2", "alerts": 0}
+real 1,92
+после повтора {'raw_ids': 4919, 'records': 2617, 'predictions': 2617, 'kpi_history': 19, 'country_kpi': 93, 'monitoring': 14}
+{'requests': 300, 'ok': 300, 'p50_ms': 10.3, 'p95_ms': 15.0, 'max_ms': 46.6, 'metrics_ms': 1.5}
+записано /Users/wdatboy/Documents/ТиИМО/IT_Salary_PCA/reports/system/summary.json

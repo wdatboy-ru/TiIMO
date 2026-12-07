@@ -39,6 +39,7 @@ def test_predict_band(client):
     assert d["band_usd"][0] < d["prediction_usd"] < d["band_usd"][1]
     assert 30_000 < d["prediction_usd"] < 200_000
     assert not d["low_accuracy"]
+    assert list(d["components"]) == ["PC1", "PC2", "PC3", "PC4", "PC5"]
 
 
 @pytest.mark.parametrize("bad", [{"work_exp": -5}, {"age": "17"}, {"org_size": 42}, {"country": ""},

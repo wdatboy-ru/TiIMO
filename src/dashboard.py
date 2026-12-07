@@ -14,7 +14,9 @@ import pandas as pd
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).parent))
+import registry  # noqa: E402
 import storage  # noqa: E402
+from monitor import loadings, pca_reference, train_records  # noqa: E402
 
 BLUE, ORANGE, AQUA, INK, MUTED = "#2a78d6", "#eb6834", "#1baf7a", "#0b0b0b", "#52514e"
 locale.setlocale(locale.LC_NUMERIC, "ru_RU.UTF-8")
@@ -162,3 +164,12 @@ with rc:
     st.dataframe(log.rename(columns={"started_at": "Время", "batch_id": "Порция", "status": "Статус",
                                      "rows": "Строк", "duration_s": "Секунд", "model_version": "Модель"}),
                  hide_index=True, use_container_width=True)
+
+st.subheader("Главные компоненты признаков действующей модели")
+model, info = registry.load_current()
+pca, total = pca_reference(model, train_records())
+ld = pd.DataFrame(loadings(model, pca))
+st.caption(f"Модель {info['version']}: пять компонент объясняют {total:.1%} разброса признаков обучающей выборки; "
+           "показатель «доля дисперсии» на карточке считает то же самое для новой порции".replace(".", ",", 1))
+st.dataframe(pd.DataFrame({"Компонента": ld["pc"], "Доля дисперсии": ld["var"].map(lambda v: f"{v:.1%}".replace(".", ",")),
+                           "Наибольшие нагрузки": ld["top"]}), hide_index=True, use_container_width=True)

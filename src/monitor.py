@@ -36,6 +36,30 @@ def var_share(model, pca, X):
     return float((Z @ pca.components_.T).var(axis=0).sum() / Z.var(axis=0).sum())
 
 
+def component_scores(model, pca, X):
+    """Значения главных компонент для анкет (те же scaler и PCA, что в показателе)."""
+    return (model[:-1].transform(X[COLS]) - pca.mean_) @ pca.components_.T
+
+
+def loadings(model, pca, top=3):
+    """Наибольшие по модулю нагрузки каждой компоненты."""
+    names = [n.split("__", 1)[1] for n in model.named_steps["prep"].get_feature_names_out()]
+    out = []
+    for i, comp in enumerate(pca.components_):
+        idx = np.argsort(-np.abs(comp))[:top]
+        out.append({"pc": f"PC{i + 1}", "var": float(pca.explained_variance_ratio_[i]),
+                    "top": ", ".join(f"{names[j]} {comp[j]:+.2f}".replace(".", ",") for j in idx)})
+    return out
+
+
+def train_records():
+    """Обучающая часть исходных данных (из файлов проекта, хранилище не нужно)."""
+    data = pd.read_parquet(ROOT / "data" / "features" / "initial.parquet")
+    part = data["response_id"].map(pd.read_csv(ROOT / "data" / "features" / "split.csv")
+                                   .set_index("response_id")["part"])
+    return data[part == "train"]
+
+
 def batch_kpis(model, X, y_log, pred_log, pca):
     has = ~np.isnan(y_log)
     usd, q = 10 ** y_log[has], 10 ** pred_log[has]

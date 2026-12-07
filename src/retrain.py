@@ -14,6 +14,7 @@ from datetime import datetime
 from pathlib import Path
 
 import joblib
+import mlflow
 import numpy as np
 import yaml
 from sklearn.ensemble import HistGradientBoostingRegressor
@@ -78,6 +79,14 @@ def run(con, trigger_batch, reason):
                  card["data"]["holdout"], m_new["mae"], m_cur["mae"], m_new["bias"], m_cur["bias"],
                  t_new["mae"], t_cur["mae"], card["decision"]))
     con.commit()
+    mlflow.set_tracking_uri(f"sqlite:///{ROOT / 'mlflow.db'}")
+    mlflow.set_experiment("it_salary_system")
+    with mlflow.start_run(run_name=f"модель {version}"):
+        mlflow.set_tags({"parent": info["version"], "decision": card["decision"], "reason": reason})
+        mlflow.log_params({"train_rows": card["train_rows"], "batches": ",".join(batches), **cur_card["params"]})
+        mlflow.log_metrics({"holdout_mae_new": m_new["mae"], "holdout_mae_cur": m_cur["mae"],
+                            "test_mae_new": t_new["mae"], "test_mae_cur": t_cur["mae"]})
+        mlflow.log_artifact(str(registry.MODELS / f"model_{version}.json"))
     if replace:
         registry.set_current(version, reason)
     return card
