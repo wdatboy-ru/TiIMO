@@ -246,6 +246,21 @@ def main():
     slices.to_csv(OUT / "slices.csv", index=False)
     res["slices"] = slices.round(4).to_dict("records")
 
+    # справочные числа для текста: медианы стран, разброс внутри стран, кто дает доход < 10 тыс.
+    usd_tr = 10 ** train[TARGET]
+    med = usd_tr.groupby(train["country"]).median()
+    res["country_median_train"] = {c: float(med[c]) for c in
+                                   ["United States of America", "India", "Germany", "Ukraine", "Poland", "Brazil"]}
+    big = train["country"].value_counts()
+    big = big[big >= MIN_COUNTRY].index
+    sd = train[train["country"].isin(big)].groupby("country")[TARGET].std()
+    res["within_country_std_log"] = sd.groupby(sd.index.map(group)).mean().round(3).to_dict()
+    res["low_income_test_by_group"] = test.loc[usd < 1e4, "country_group"].value_counts().to_dict()
+    ind = train[(train["country"] == "India") & (train["work_exp"] <= 2)]
+    res["india_junior_median"] = {"n": int(len(ind)), "median": float(10 ** ind[TARGET].median())}
+    share = train["country"].value_counts(normalize=True)
+    res["psi_country_categories"] = int((share >= 0.01).sum()) + 1
+
     # ---------- 4. перестановочная важность (рост MAE, USD) на тесте
     base = tm["mae"]
     imp = []
@@ -259,6 +274,16 @@ def main():
     imp = pd.DataFrame(imp).sort_values("mae_increase", ascending=False)
     imp.to_csv(OUT / "importance.csv", index=False)
     res["importance"] = imp.round(1).to_dict("records")
+    # коррелированные признаки опыта вместе (одна перестановка строк на все три столбца)
+    trio = ["work_exp", "years_code", "age"]
+    inc = []
+    for _ in range(10):
+        Xp = Xte.copy()
+        perm = rng.permutation(len(Xp))
+        Xp[trio] = Xp[trio].to_numpy()[perm]
+        inc.append(np.mean(np.abs(usd - 10 ** model.predict(Xp))) - base)
+    res["importance_trio"] = {"mae_increase": float(np.mean(inc)), "std": float(np.std(inc)),
+                              "sum_single": float(imp.set_index("feature").loc[trio, "mae_increase"].sum())}
     # на уровне признаков модели (нужно для производных признаков)
     Xt, est = model[:-1].transform(Xte), model[-1]
     names = card["features"]
