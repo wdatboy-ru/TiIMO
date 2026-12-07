@@ -12,6 +12,21 @@ stages:
       - data/manifest.csv:
           cache: false
 
+  time_batches:
+    cmd: python src/time_batches.py
+    deps:
+      - data/incoming
+      - data/raw/so_survey_2025.csv
+      - src/time_batches.py
+    outs:
+      - data/incoming_time
+      - data/demo_time/corrupted_batch.csv
+      - data/manifest_time.csv:
+          cache: false
+    metrics:
+      - reports/time/id_trend.json:
+          cache: false
+
   eda:
     cmd: python src/eda_initial.py
     deps:
@@ -109,6 +124,8 @@ stages:
       - data/features/split.csv
       - data/initial
       - data/incoming
+      - data/incoming_time
+      - reports/time/id_trend.json
       - models/model_v1.joblib
       - models/model_v1.json
       - src/evaluate.py

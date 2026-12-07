@@ -278,6 +278,11 @@ stages:
       md5: d20227ebe019974c64a469896a2b5146.dir
       size: 54977303
       nfiles: 4
+    - path: data/incoming_time
+      hash: md5
+      md5: c06ecdb2f230befc8752a354d73c4da3.dir
+      size: 54977303
+      nfiles: 4
     - path: data/initial
       hash: md5
       md5: 5973d42e9720769bb1d8c59c7169c6ae.dir
@@ -291,10 +296,14 @@ stages:
       hash: md5
       md5: e6b0a2a5a8c1f8a84ef5f281a9486d52
       size: 1276
+    - path: reports/time/id_trend.json
+      hash: md5
+      md5: 9afd60e8652b990112d94c26f34d87b3
+      size: 311
     - path: src/evaluate.py
       hash: md5
-      md5: a4afe8f1e4dbfe6030462296e55d6f6b
-      size: 31037
+      md5: 5cde8693caa1767a4ce0de9a38f270ed
+      size: 31511
     - path: src/features.py
       hash: md5
       md5: d3710671d3d63bfd57be5d95dd3fde81
@@ -346,12 +355,12 @@ stages:
       size: 1096261
     - path: reports/evaluation/batches.csv
       hash: md5
-      md5: 1e52a8baf0c56f24276e18b3cf1de55a
-      size: 1972
+      md5: 5f80642ec91c26e81dc570b3197fb4ac
+      size: 3172
     - path: reports/evaluation/figures
       hash: md5
-      md5: 1fc458552f7fb5ecfa360297e7cbaeaf.dir
-      size: 592583
+      md5: b431c2380fb8fc1b874b128419f3dd4f.dir
+      size: 600023
       nfiles: 5
     - path: reports/evaluation/importance.csv
       hash: md5
@@ -359,8 +368,8 @@ stages:
       size: 883
     - path: reports/evaluation/metrics.json
       hash: md5
-      md5: 7ad50d6918d2391b8c025ed3edbfcd7c
-      size: 30753
+      md5: ea32e6612bd6d9e271705e3de53d7e17
+      size: 32792
     - path: reports/evaluation/slices.csv
       hash: md5
       md5: c8097ba2f3d0621deba391d20090a1c7
@@ -369,3 +378,37 @@ stages:
       hash: md5
       md5: 1170c7d161c56e0f84bd7b859caf373d
       size: 1206
+  time_batches:
+    cmd: python src/time_batches.py
+    deps:
+    - path: data/incoming
+      hash: md5
+      md5: d20227ebe019974c64a469896a2b5146.dir
+      size: 54977303
+      nfiles: 4
+    - path: data/raw/so_survey_2025.csv
+      hash: md5
+      md5: 7c8869f4cf7bb35135af0ab87d939e48
+      size: 140893245
+    - path: src/time_batches.py
+      hash: md5
+      md5: af7fb069805c58253bcbffbfd9ad91b6
+      size: 5463
+    outs:
+    - path: data/demo_time/corrupted_batch.csv
+      hash: md5
+      md5: 1efa45a23d45b887b2e8e88b90c651d0
+      size: 1084222
+    - path: data/incoming_time
+      hash: md5
+      md5: c06ecdb2f230befc8752a354d73c4da3.dir
+      size: 54977303
+      nfiles: 4
+    - path: data/manifest_time.csv
+      hash: md5
+      md5: 3403961677ef8491fc194fb304d19ccf
+      size: 479
+    - path: reports/time/id_trend.json
+      hash: md5
+      md5: 9afd60e8652b990112d94c26f34d87b3
+      size: 311
