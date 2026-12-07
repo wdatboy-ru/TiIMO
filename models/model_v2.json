@@ -1,0 +1,83 @@
+{
+ "version": "v2",
+ "trained": "2026-12-08T00:15:51",
+ "git_commit": "039d86b",
+ "reason": "плановое: 4908 новых размеченных анкет",
+ "parent": "v1",
+ "algorithm": "Градиентный бустинг (после подбора)",
+ "params": {
+  "learning_rate": 0.03,
+  "max_depth": 3,
+  "max_iter": 400,
+  "min_samples_leaf": 50
+ },
+ "features": [
+  "work_exp",
+  "years_code",
+  "age",
+  "edu_level",
+  "org_size_log",
+  "remote",
+  "manager",
+  "n_languages",
+  "lang_go",
+  "lang_bash",
+  "lang_php",
+  "exp_early",
+  "exp_late",
+  "country_index",
+  "role_group (one-hot)"
+ ],
+ "data": {
+  "initial_train_rows": 7954,
+  "batches": [
+   "batch_01",
+   "batch_02",
+   "batch_03"
+  ],
+  "batch_rows": 4385,
+  "holdout": "30% порции batch_03 (523 анкет)"
+ },
+ "train_rows": 12339,
+ "band": [
+  0.592,
+  1.885
+ ],
+ "holdout_new": {
+  "n": 523,
+  "mae": 31867.335430672218,
+  "medape": 0.2707006699485546,
+  "mape": 0.5926252567759581,
+  "r2_log": 0.6057630038231687,
+  "bias": 1.0902514363651488,
+  "under_share": 0.1682600382409178
+ },
+ "holdout_cur": {
+  "n": 523,
+  "mae": 32492.640743892647,
+  "medape": 0.2789850789848699,
+  "mape": 0.6150202174912579,
+  "r2_log": 0.5775305139355154,
+  "bias": 1.0954661544716167,
+  "under_share": 0.18929254302103252
+ },
+ "test_new": {
+  "n": 1989,
+  "mae": 31120.086163437893,
+  "medape": 0.25428239446349876,
+  "mape": 0.6671990798819429,
+  "r2_log": 0.6014136301025474,
+  "bias": 1.0157698771681463,
+  "under_share": 0.21367521367521367
+ },
+ "test_cur": {
+  "n": 1989,
+  "mae": 31735.689383130277,
+  "medape": 0.2601707307955922,
+  "mape": 0.6873260961065075,
+  "r2_log": 0.5897757559105574,
+  "bias": 1.0174411631532247,
+  "under_share": 0.21920563097033685
+ },
+ "decision": "заменяет действующую"
+}

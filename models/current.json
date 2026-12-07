@@ -1,0 +1,12 @@
+{
+ "version": "v2",
+ "file": "models/model_v2.joblib",
+ "band": [
+  0.592,
+  1.885
+ ],
+ "test_mae": 31120.086163437893,
+ "since": "2026-12-08T00:16:09",
+ "reason": "выбрана вручную",
+ "previous": "v1"
+}
