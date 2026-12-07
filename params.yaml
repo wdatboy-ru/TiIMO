@@ -24,3 +24,18 @@ evaluate:
     psi_warn: 0.10
     psi_retrain: 0.25
   psi_features: [country, work_exp, years_code, org_size_log, remote, age]
+# ПР5: система (хранилище, мониторинг, переобучение)
+system:
+  db: data/system/system.db
+  kpi_k: 5                  # главных компонент в показателе «доля дисперсии»
+  drop_features: [coding_before_work, manager_senior]   # решение ПР4 для версий v2+
+  monitor:
+    kpi_change_warn: 0.10   # изменение медианного дохода к прошлой порции
+    var_drop_max: 0.10      # падение доли дисперсии k компонент, доли
+    medape_warn: 0.30
+    duration_max_s: 60      # N-01
+    api_p95_max_ms: 300     # N-02
+  retrain:
+    new_rows_min: 4000      # плановое переобучение: накоплено размеченных анкет
+    holdout_share: 0.3      # доля последней порции для сравнения претендента
+    mae_tolerance: 0.01     # претендент не хуже действующей модели более чем на 1 %
