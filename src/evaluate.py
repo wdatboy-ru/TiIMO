@@ -29,7 +29,7 @@ from sklearn.model_selection import StratifiedKFold, cross_val_predict
 
 sys.path.insert(0, str(Path(__file__).parent))
 from eda_initial import MIN_COUNTRY  # noqa: E402
-from features import TARGET, add_features, load  # noqa: E402
+from features import TARGET, add_features, load, prepare  # noqa: E402
 from features import make_pipeline as pipe  # noqa: E402
 from quality import run_checks  # noqa: E402
 from train import AQUA, BLUE, INK, MUTED, ORANGE, CountryRule, exp_group  # noqa: E402
@@ -429,6 +429,10 @@ def main():
     pool = pd.concat(feats.values(), ignore_index=True)
     low = pool["country"].map(group).eq("низкий доход (< 25 тыс.)").to_numpy()
     w = np.where(low, 10.0, 1.0)
+    # порции в порядке поступления анкет (по номеру ResponseId, стадия time_batches)
+    for k in range(1, 5):
+        feats[f"batch_t{k}"] = prepare(ROOT / "data" / "incoming_time" / f"batch_t{k}.csv")[0]
+    res["id_trend"] = json.loads((ROOT / "reports" / "time" / "id_trend.json").read_text())
     feats["сценарий А: сдвиг состава стран"] = pool.sample(1600, weights=w, random_state=P["seed"])
     b = pool.sample(1600, random_state=P["seed"] + 1).copy()
     b[TARGET] = b[TARGET] + np.log10(1.15)
@@ -460,26 +464,27 @@ def main():
                 a.append(f"PSI {f} > {lim['psi_warn']}")
         res["batch_alerts"][r["batch"]] = a
 
-    labels = ["1", "2", "3", "4", "А", "Б"]
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.3))
-    colors = [BLUE] * 4 + [MUTED] * 2
+    labels = ["1", "2", "3", "4", "t1", "t2", "t3", "t4", "А", "Б"]
+    nb = len(labels)
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.5, 4.4))
+    colors = [BLUE] * 4 + [AQUA] * 4 + [MUTED] * 2
     a1.bar(labels, bt["mae"] / 1000, color=colors, width=0.6)
-    a1.axhspan(tm["mae_ci"][0] / 1000, tm["mae_ci"][1] / 1000, color=AQUA, alpha=0.18, label="95 %-ный интервал MAE на тесте")
+    a1.axhspan(tm["mae_ci"][0] / 1000, tm["mae_ci"][1] / 1000, color=MUTED, alpha=0.12, label="95 %-ный интервал MAE на тесте")
     a1.axhline(tm["mae"] * (1 + lim["mae_growth_max"]) / 1000, color=ORANGE, ls="--", lw=1.2, label="порог: тест + 10 %")
     a1.set_ylabel("MAE, тыс. USD")
-    a1.set_xlabel("Порция (А, Б — сценарии из анкет порций)")
+    a1.set_xlabel("Порция: 1–4 случайные, t1–t4 по порядку поступления, А и Б — сценарии")
     a1.legend(frameon=False, loc="lower left", fontsize=8)
     a1.grid(axis="x", visible=False)
     feats_show = ["country", "work_exp", "org_size_log", "remote"]
     wd = 0.2
     pal = [BLUE, ORANGE, AQUA, MUTED]
     for k, f in enumerate(feats_show):
-        a2.bar(np.arange(6) + (k - 1.5) * wd, bt[f"psi_{f}"], width=wd, color=pal[k], label=NAMES[f])
+        a2.bar(np.arange(nb) + (k - 1.5) * wd, bt[f"psi_{f}"], width=wd, color=pal[k], label=NAMES[f])
     a2.axhline(lim["psi_warn"], color=INK, ls=":", lw=1)
     a2.axhline(lim["psi_retrain"], color=INK, ls="--", lw=1)
-    a2.text(5.45, lim["psi_retrain"] + 0.01, "0,25", fontsize=8, ha="right")
-    a2.text(5.45, lim["psi_warn"] + 0.01, "0,10", fontsize=8, ha="right")
-    a2.set_xticks(np.arange(6), labels)
+    a2.text(nb - 0.55, lim["psi_retrain"] + 0.01, "0,25", fontsize=8, ha="right")
+    a2.text(nb - 0.55, lim["psi_warn"] + 0.01, "0,10", fontsize=8, ha="right")
+    a2.set_xticks(np.arange(nb), labels)
     a2.set_ylabel("PSI относительно обучающей выборки")
     a2.set_xlabel("Порция")
     a2.legend(frameon=False, fontsize=8, loc="center left")

@@ -1206,6 +1206,38 @@
    "note": "нет столбцов: ['Country']"
   }
  },
+ "id_trend": {
+  "us_share": [
+   0.239,
+   0.156,
+   0.148,
+   0.19,
+   0.109,
+   0.133,
+   0.102,
+   0.153,
+   0.132,
+   0.109
+  ],
+  "median_income": [
+   83792.0,
+   81685.0,
+   74249.0,
+   81210.0,
+   74332.0,
+   65004.0,
+   68291.0,
+   69609.0,
+   72286.0,
+   72958.0
+  ],
+  "ids": [
+   1,
+   49191
+  ],
+  "rows": 49191,
+  "ids_consecutive": true
+ },
  "batches": [
   {
    "batch": "batch_01",
@@ -1284,6 +1316,82 @@
    "psi_target": 0.012
   },
   {
+   "batch": "batch_t1",
+   "scenario": false,
+   "n": 1993,
+   "mae": 33043.1771,
+   "medape": 0.2502,
+   "mape": 0.5538,
+   "r2_log": 0.6304,
+   "bias": 1.0402,
+   "under_share": 0.1867,
+   "in_band": 0.8294,
+   "psi_country": 0.0217,
+   "psi_work_exp": 0.0141,
+   "psi_years_code": 0.0161,
+   "psi_org_size_log": 0.0024,
+   "psi_remote": 0.0002,
+   "psi_age": 0.0044,
+   "psi_target": 0.0183
+  },
+  {
+   "batch": "batch_t2",
+   "scenario": false,
+   "n": 1700,
+   "mae": 32148.9434,
+   "medape": 0.2586,
+   "mape": 0.8167,
+   "r2_log": 0.5702,
+   "bias": 1.0327,
+   "under_share": 0.2041,
+   "in_band": 0.8029,
+   "psi_country": 0.0147,
+   "psi_work_exp": 0.0044,
+   "psi_years_code": 0.0051,
+   "psi_org_size_log": 0.0076,
+   "psi_remote": 0.0009,
+   "psi_age": 0.0042,
+   "psi_target": 0.0074
+  },
+  {
+   "batch": "batch_t3",
+   "scenario": false,
+   "n": 1540,
+   "mae": 28267.3515,
+   "medape": 0.2704,
+   "mape": 0.6587,
+   "r2_log": 0.6412,
+   "bias": 1.0276,
+   "under_share": 0.226,
+   "in_band": 0.8045,
+   "psi_country": 0.0356,
+   "psi_work_exp": 0.0276,
+   "psi_years_code": 0.0335,
+   "psi_org_size_log": 0.0026,
+   "psi_remote": 0.0082,
+   "psi_age": 0.025,
+   "psi_target": 0.0257
+  },
+  {
+   "batch": "batch_t4",
+   "scenario": false,
+   "n": 1354,
+   "mae": 29871.2696,
+   "medape": 0.2548,
+   "mape": 0.6583,
+   "r2_log": 0.6106,
+   "bias": 1.0414,
+   "under_share": 0.2038,
+   "in_band": 0.8021,
+   "psi_country": 0.0239,
+   "psi_work_exp": 0.0056,
+   "psi_years_code": 0.0097,
+   "psi_org_size_log": 0.0071,
+   "psi_remote": 0.0026,
+   "psi_age": 0.0133,
+   "psi_target": 0.0107
+  },
+  {
    "batch": "сценарий А: сдвиг состава стран",
    "scenario": true,
    "n": 1600,
@@ -1327,6 +1435,10 @@
   "batch_02": [],
   "batch_03": [],
   "batch_04": [],
+  "batch_t1": [],
+  "batch_t2": [],
+  "batch_t3": [],
+  "batch_t4": [],
   "сценарий А: сдвиг состава стран": [
    "PSI country > 0.1"
   ],
