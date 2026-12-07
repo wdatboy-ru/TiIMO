@@ -16,7 +16,8 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).parent))
 import registry  # noqa: E402
 import storage  # noqa: E402
-from monitor import loadings, pca_reference, train_records  # noqa: E402
+from monitor import pca_reference, train_records  # noqa: E402
+from interpret import describe  # noqa: E402
 
 BLUE, ORANGE, AQUA, INK, MUTED = "#2a78d6", "#eb6834", "#1baf7a", "#0b0b0b", "#52514e"
 locale.setlocale(locale.LC_NUMERIC, "ru_RU.UTF-8")
@@ -88,7 +89,7 @@ if bad.empty:
 
 left, right = st.columns(2)
 x = range(len(ids))
-labels = [b.replace("batch_0", "порция ") for b in ids]
+labels = [b.replace("batch_0", "порция ").replace("batch_t", "порция t") for b in ids]
 with left:
     st.subheader("Динамика показателей")
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(7, 2.6))
@@ -165,11 +166,16 @@ with rc:
                                      "rows": "Строк", "duration_s": "Секунд", "model_version": "Модель"}),
                  hide_index=True, use_container_width=True)
 
-st.subheader("Главные компоненты признаков действующей модели")
+st.subheader("Что распределяет доход: линейная модель на главных компонентах")
 model, info = registry.load_current()
 pca, total = pca_reference(model, train_records())
-ld = pd.DataFrame(loadings(model, pca))
-st.caption(f"Модель {info['version']}: пять компонент объясняют {total:.1%} разброса признаков обучающей выборки; "
-           "показатель «доля дисперсии» на карточке считает то же самое для новой порции".replace(".", ",", 1))
-st.dataframe(pd.DataFrame({"Компонента": ld["pc"], "Доля дисперсии": ld["var"].map(lambda v: f"{v:.1%}".replace(".", ",")),
-                           "Наибольшие нагрузки": ld["top"]}), hide_index=True, use_container_width=True)
+desc = pd.DataFrame(describe(registry.load_pcr(info["version"])))
+desc = desc.reindex(desc["effect_1sd"].abs().sort_values(ascending=False).index).head(8)
+mae_lin = k.get("pcr_mae", float("nan"))
+st.caption(f"Модель PCA + линейная регрессия ({info['version']}, 14 компонент) объясняет прогноз; MAE на порции "
+           f"{num(mae_lin)} USD против {num(k['model_mae'])} у итоговой модели. Пять компонент описывают "
+           f"{total:.1%} разброса признаков обучающей выборки".replace(".", ",", 1))
+st.dataframe(pd.DataFrame({
+    "Компонента": desc["pc"], "Доля дисперсии": desc["var"].map(lambda v: f"{v:.1%}".replace(".", ",")),
+    "Доход при +1 ст. откл.": desc["effect_1sd"].map(lambda v: f"{v:+.1%}".replace(".", ",")),
+    "Наибольшие нагрузки": desc["top"].str.replace(".", ",", regex=False)}), hide_index=True, use_container_width=True)

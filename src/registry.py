@@ -27,6 +27,11 @@ def load_current():
     return joblib.load(ROOT / info["file"]), info
 
 
+def load_pcr(version):
+    """Линейная модель PCA + регрессия той же версии (для объяснений, требование C-02)."""
+    return joblib.load(MODELS / f"pcr_{version}.joblib")
+
+
 def meta(version):
     """«Вилка» и MAE на тесте ПР4 для версии: из ее карточки, у v1 из отчета ПР4."""
     c = card(version)

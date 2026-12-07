@@ -6,7 +6,9 @@
 Данные: Stack Overflow Developer Survey 2025 (лицензия ODbL),
 data/raw/so_survey_2025.csv, версионируется через DVC.
 
-Окружение:
+Окружение одной командой (uv, зависимости, данные из DVC, тесты):
+    ./setup.sh
+или по шагам:
     uv venv --python 3.12 .venv
     uv pip install -r requirements.txt
     dvc pull
@@ -36,3 +38,10 @@ data/raw/so_survey_2025.csv, версионируется через DVC.
     python src/system_summary.py                             # сводка прогона в reports/system
 Переобучение запускается само после порции, если сработал сигнал мониторинга или
 накопилось 4 000 новых размеченных анкет (params.yaml, раздел system).
+
+Порции в порядке поступления анкет (ПР4, ПР5): дат в опросе нет, сквозной номер ResponseId
+принят за порядок поступления; стадия time_batches делит анкеты порций на четыре части
+data/incoming_time/batch_t1…t4.csv (сводка в data/manifest_time.csv, reports/time/id_trend.json).
+Система обрабатывает именно их:
+    python src/process_batch.py data/incoming_time/batch_t1.csv
+Объяснение прогноза дает линейная модель PCA + регрессия (src/interpret.py, models/pcr_vN.joblib).

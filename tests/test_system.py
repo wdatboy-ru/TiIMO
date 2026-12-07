@@ -32,6 +32,8 @@ def test_batch_is_idempotent(con):
     assert first["status"] == second["status"] == "принята"
     assert n == {t: count(con, t, "batch_01") for t in n}
     assert n["predictions"] == first["rows"]
+    pcs = storage.read(con, "SELECT pc1, pc5, pcr_usd FROM predictions WHERE batch_id = 'batch_01'")
+    assert pcs.notna().all().all()                                          # значения компонент (F-04)
 
 
 def test_corrupted_batch_rejected(con):

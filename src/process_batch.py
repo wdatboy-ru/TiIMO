@@ -24,8 +24,11 @@ import registry  # noqa: E402
 import retrain  # noqa: E402
 import storage  # noqa: E402
 from eda_initial import SAL_MAX, SAL_MIN  # noqa: E402
-from features import TARGET, clean, load, md5, select, to_table  # noqa: E402
-from monitor import COLS, SY, batch_kpis, batch_psi, model_quality, pca_reference, rules  # noqa: E402
+from features import NUM, TARGET, clean, load, md5, select, to_table  # noqa: E402
+from interpret import fit_pcr  # noqa: E402
+import joblib  # noqa: E402
+from monitor import COLS, SY, batch_kpis, batch_psi, component_scores, model_quality, pca_reference, rules  # noqa: E402
+from evaluate import metrics as metrics_log  # noqa: E402
 from quality import run_checks  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,6 +62,8 @@ def init(con):
                 ("v1", card["trained"], card["train_rows"], "исходная часть, обучающие 80 %", "тест ПР4",
                  None, None, None, None, ev["accept"]["mae"]["value"], None, "исходная модель (ПР3, ПР4)"))
     con.commit()
+    if not (registry.MODELS / "pcr_v1.joblib").exists():
+        joblib.dump(fit_pcr(rec[rec["part"] == "train"], NUM, COLS), registry.MODELS / "pcr_v1.joblib")
     if not registry.CURRENT.exists():
         registry.set_current("v1", "исходная модель ПР3, принята в ПР4")
     print("хранилище готово:", storage.db_path(), "| анкет исходной части:", len(rec))
@@ -98,13 +103,16 @@ def process(con, file, allow_retrain=True):
     fact = 10 ** t[TARGET]
     low_acc = (~X["country"].isin(known)) | (fact < 1e4)
     storage.write_batch(con, "records", t.assign(batch_id=batch_id, part="batch")[["batch_id", "part"] + COLS + [TARGET]])
+    train_X = storage.read(con, "SELECT * FROM records WHERE part = 'train'")
+    pca, ref_var = pca_reference(model, train_X)
+    pcr = registry.load_pcr(info["version"])
+    pcr_log = pcr.predict(X)
+    z = component_scores(model, pca, X)
     storage.write_batch(con, "predictions", pd.DataFrame({
         "batch_id": batch_id, "response_id": X["response_id"], "model_version": info["version"],
         "pred_usd": 10 ** pred, "low_usd": 10 ** pred * lo, "high_usd": 10 ** pred * hi,
-        "fact_usd": fact, "low_accuracy": low_acc.astype(int)}))
-
-    train_X = storage.read(con, "SELECT * FROM records WHERE part = 'train'")
-    pca, ref_var = pca_reference(model, train_X)
+        "fact_usd": fact, "low_accuracy": low_acc.astype(int), "pcr_usd": 10 ** pcr_log,
+        **{f"pc{i + 1}": z[:, i] for i in range(z.shape[1])}}))
     has = ~np.isnan(y)
     m = model_quality(y, pred, info["band"])
     k = batch_kpis(model, X, y, pred, pca)
@@ -117,6 +125,7 @@ def process(con, file, allow_retrain=True):
         prev_k = dict(zip(pk["kpi"], pk["value"]))
     mon = rules(m, k, prev_k, psis, dq, time.perf_counter() - t0, ref_var, info["test_mae"])
 
+    k["pcr_mae"] = metrics_log(y[has], pcr_log[has])["mae"]
     kpi = {**k, **{f"model_{n}": v for n, v in m.items() if n != "n"},
            **{f"psi_{f}": v for f, v in psis.items()}, "pca_var_ref": ref_var}
     storage.write_batch(con, "kpi_history", pd.DataFrame(

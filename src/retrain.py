@@ -26,6 +26,7 @@ import storage  # noqa: E402
 from features import NUM, TARGET, make_pipeline  # noqa: E402
 from monitor import COLS  # noqa: E402
 from evaluate import metrics  # noqa: E402
+from interpret import fit_pcr  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SY = yaml.safe_load((ROOT / "params.yaml").read_text())["system"]
@@ -73,6 +74,7 @@ def run(con, trigger_batch, reason):
             "holdout_new": m_new, "holdout_cur": m_cur, "test_new": t_new, "test_cur": t_cur,
             "decision": "заменяет действующую" if replace else "не заменяет"}
     joblib.dump(new, registry.MODELS / f"model_{version}.joblib")
+    joblib.dump(fit_pcr(train, NUM_NEW, COLS), registry.MODELS / f"pcr_{version}.joblib")
     (registry.MODELS / f"model_{version}.json").write_text(json.dumps(card, ensure_ascii=False, indent=1), encoding="utf-8")
     con.execute("INSERT OR REPLACE INTO model_versions VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
                 (version, card["trained"], card["train_rows"], json.dumps(card["data"], ensure_ascii=False),

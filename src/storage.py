@@ -28,7 +28,8 @@ CREATE TABLE IF NOT EXISTS records (
   PRIMARY KEY (batch_id, response_id));
 CREATE TABLE IF NOT EXISTS predictions (
   batch_id TEXT, response_id INTEGER, model_version TEXT, pred_usd REAL, low_usd REAL,
-  high_usd REAL, fact_usd REAL, low_accuracy INTEGER,
+  high_usd REAL, fact_usd REAL, low_accuracy INTEGER, pcr_usd REAL,
+  pc1 REAL, pc2 REAL, pc3 REAL, pc4 REAL, pc5 REAL,
   PRIMARY KEY (batch_id, response_id, model_version));
 CREATE TABLE IF NOT EXISTS kpi_history (
   batch_id TEXT, kpi TEXT, value REAL, model_version TEXT, PRIMARY KEY (batch_id, kpi));

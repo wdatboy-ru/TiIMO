@@ -23,6 +23,7 @@ import storage  # noqa: E402
 from eda import AGE  # noqa: E402
 from features import LANGS  # noqa: E402
 from monitor import component_scores, pca_reference, train_records  # noqa: E402
+from interpret import explain  # noqa: E402
 
 app = FastAPI(title="Оценка дохода ИТ-специалиста", version="1.0")
 AGES = {k.split()[0] if k[0].isdigit() and "-" in k else "65+": v for k, v in AGE.items()}
@@ -37,7 +38,8 @@ def current_model():
         model, info = registry.load_current()
         known = set(model["prep"].named_transformers_["country"].named_steps["index"].index_)
         pca, _ = pca_reference(model, train_records())
-        _cache.update(mtime=mtime, model=model, info=info, known=known, pca=pca)
+        _cache.update(mtime=mtime, model=model, info=info, known=known, pca=pca,
+                      pcr=registry.load_pcr(info["version"]))
     return _cache["model"], _cache["info"], _cache["known"]
 
 
@@ -60,6 +62,8 @@ class Prediction(BaseModel):
     band_usd: tuple[float, float]
     low_accuracy: bool
     components: dict[str, float]
+    linear_model_usd: float
+    explanation: list[dict]
     note: str
 
 
@@ -89,13 +93,15 @@ def predict(p: Profile):
     row = to_row(p)
     pred = float(10 ** model.predict(row)[0])
     z = component_scores(model, _cache["pca"], row)[0]
+    pcr_usd, expl = explain(_cache["pcr"], row)
     lo, hi = info["band"]
     low = p.country not in known
     note = ("страна с малым числом анкет в обучении, прогноз по группе «Другие»" if low
             else "вилка накрывает 80 % фактических доходов похожих профилей")
     return Prediction(model_version=info["version"], prediction_usd=round(pred, 0),
                       band_usd=(round(pred * lo, 0), round(pred * hi, 0)), low_accuracy=low,
-                      components={f"PC{i + 1}": round(float(v), 3) for i, v in enumerate(z)}, note=note)
+                      components={f"PC{i + 1}": round(float(v), 3) for i, v in enumerate(z)},
+                      linear_model_usd=round(float(pcr_usd[0]), 0), explanation=expl[0], note=note)
 
 
 @app.get("/metrics")

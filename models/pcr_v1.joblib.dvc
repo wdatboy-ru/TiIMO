@@ -1,0 +1,5 @@
+outs:
+- md5: 5c4c9fd9a3b46fec350359a1966413ac
+  size: 10770
+  hash: md5
+  path: pcr_v1.joblib
