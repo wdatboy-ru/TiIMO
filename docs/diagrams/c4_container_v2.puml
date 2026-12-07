@@ -1,0 +1,33 @@
+@startuml c4_container_v2
+!include <C4/C4_Container>
+skinparam defaultFontName Arial
+HIDE_STEREOTYPE()
+LAYOUT_LEFT_RIGHT()
+
+Person(analyst, "HR-аналитик")
+Person(eng, "Инженер данных")
+System_Ext(so, "Выгрузка анкет", "CSV-файл порции")
+System_Ext(ext, "Внешняя система", "ATS / сайт вакансий")
+
+System_Boundary(sys, "Система анализа факторов дохода (ПР5)") {
+  Container(proc, "Сценарий обработки порции", "Python: process_batch.py", "Проверки Q1–Q8, признаки, прогноз, показатели, мониторинг, журнал")
+  Container(retr, "Переобучение", "Python: retrain.py", "Претендент на накопленных данных, сравнение, замена")
+  ContainerDb(reg, "Реестр моделей", "Файлы models/model_vN.joblib + .json, current.json", "Версии, карточки, указатель действующей")
+  ContainerDb(db, "Хранилище", "SQLite: data/system/system.db", "Анкеты, прогнозы, история показателей, мониторинг, журнал")
+  Container(dash, "Панель показателей", "Streamlit, порт 8501", "Карточки, предупреждения, динамика, таблицы")
+  Container(api, "API", "FastAPI + uvicorn, порт 8000", "/predict, /metrics, /health")
+}
+
+Rel(eng, proc, "python process_batch.py ФАЙЛ")
+Rel(so, proc, "Порция", "CSV")
+Rel(proc, reg, "Загружает действующую модель")
+Rel(proc, db, "Пишет порцию и показатели", "SQL")
+Rel(proc, retr, "Сигнал или плановый запуск")
+Rel(retr, db, "Читает размеченные анкеты", "SQL")
+Rel(retr, reg, "Сохраняет версию, меняет указатель")
+Rel(dash, db, "Читает показатели", "SQL")
+Rel(analyst, dash, "Смотрит", "HTTP")
+Rel(ext, api, "Профиль", "HTTP, JSON")
+Rel(api, reg, "Та же модель, что у сценария")
+Rel(api, db, "Последние показатели", "SQL")
+@enduml

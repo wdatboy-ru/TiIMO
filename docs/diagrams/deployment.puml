@@ -1,0 +1,48 @@
+@startuml deployment
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam nodesep 40
+skinparam ranksep 60
+skinparam linetype ortho
+left to right direction
+
+node "Рабочая станция HR-аналитика" as pc {
+  artifact "Браузер" as br
+}
+node "Внешняя система (ATS)" as ats {
+  artifact "HTTP-клиент" as cl
+}
+node "Сервер системы (macOS / Linux)" as srv {
+  node "Python 3.12, окружение .venv" as venv {
+    artifact "process_batch.py\n(запуск по команде или cron)" as pb
+    artifact "retrain.py" as rt
+    artifact "uvicorn api:app\n:8000" as api
+    artifact "streamlit dashboard.py\n:8501" as st
+  }
+  folder "Файловая система проекта" as fs {
+    artifact "data/incoming/*.csv\n(порции)" as inc
+    database "data/system/system.db\n(SQLite)" as db
+    artifact "models/model_vN.joblib\nmodels/current.json" as mdl
+    artifact "params.yaml\nrequirements.txt" as cfg
+  }
+}
+node "GitHub: wdatboy-ru/TiIMO" as gh {
+  artifact "код, теги pr1–pr5" as code
+}
+node "DVC remote (локальный каталог)" as dvc {
+  artifact "сырые данные, порции,\nфайлы моделей" as blobs
+}
+
+br --> st : HTTP :8501
+cl --> api : HTTP/JSON :8000
+pb --> inc : читает CSV
+pb --> db : SQL
+pb --> mdl : joblib.load
+pb --> rt : вызов
+rt --> mdl : новая версия
+st --> db : SQL (чтение)
+api --> mdl : joblib.load
+api --> db : SQL (чтение)
+srv ..> gh : git pull / push
+srv ..> dvc : dvc pull / push
+@enduml

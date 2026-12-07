@@ -1,0 +1,81 @@
+{
+ "health": {
+  "status": "ok",
+  "model_version": "v2",
+  "since": "2026-12-08T00:15:51",
+  "db": "/Users/wdatboy/Documents/ТиИМО/IT_Salary_PCA/data/system/system.db",
+  "db_exists": true
+ },
+ "predict": {
+  "model_version": "v2",
+  "prediction_usd": 95415.0,
+  "band_usd": [
+   56486.0,
+   179858.0
+  ],
+  "low_accuracy": false,
+  "note": "вилка накрывает 80 % фактических доходов похожих профилей"
+ },
+ "predict_bad": {
+  "status": 422,
+  "detail": {
+   "type": "greater_than_equal",
+   "loc": [
+    "body",
+    "work_exp"
+   ],
+   "msg": "Input should be greater than or equal to 0",
+   "input": -3,
+   "ctx": {
+    "ge": 0.0
+   }
+  }
+ },
+ "predict_atlantis": {
+  "model_version": "v2",
+  "prediction_usd": 44319.0,
+  "band_usd": [
+   26237.0,
+   83541.0
+  ],
+  "low_accuracy": true,
+  "note": "страна с малым числом анкет в обучении, прогноз по группе «Другие»"
+ },
+ "after_rollback_health": {
+  "status": "ok",
+  "model_version": "v1",
+  "since": "2026-12-08T00:16:09",
+  "db": "/Users/wdatboy/Documents/ТиИМО/IT_Salary_PCA/data/system/system.db",
+  "db_exists": true
+ },
+ "after_rollback_predict": {
+  "model_version": "v1",
+  "prediction_usd": 94721.0,
+  "band_usd": [
+   54465.0,
+   179591.0
+  ],
+  "low_accuracy": false,
+  "note": "вилка накрывает 80 % фактических доходов похожих профилей"
+ },
+ "after_restore_health": {
+  "status": "ok",
+  "model_version": "v2",
+  "since": "2026-12-08T00:16:09",
+  "db": "/Users/wdatboy/Documents/ТиИМО/IT_Salary_PCA/data/system/system.db",
+  "db_exists": true
+ },
+ "metrics": {
+  "batch": "batch_04",
+  "model_version": "v2",
+  "alerts": [],
+  "kpi_sample": {
+   "median_usd": 81210.0,
+   "n_with_salary": 1679.0,
+   "under_share": 0.1894,
+   "exp_premium": 1.3855,
+   "pca_var_k": 0.6183,
+   "model_mae": 29230.8347
+  }
+ }
+}
