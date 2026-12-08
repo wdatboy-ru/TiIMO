@@ -1,0 +1,11 @@
+{
+ "requirement": "N-04: окружение разворачивается одной командой за 5 минут",
+ "command": "./setup.sh",
+ "where": "свежий клон github.com/wdatboy-ru/TiIMO (коммит 68d4b93), пустой кэш uv (UV_CACHE_DIR в новом каталоге)",
+ "steps": ["uv venv --python 3.12", "uv pip install -r requirements.txt", "dvc pull", "pytest (22 теста)"],
+ "seconds_total": 84.7,
+ "downloaded_packages_mb": 852,
+ "venv_mb": 807,
+ "tests": "22 passed",
+ "date": "2026-12-08"
+}
