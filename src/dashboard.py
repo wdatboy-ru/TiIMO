@@ -172,9 +172,10 @@ pca, total = pca_reference(model, train_records())
 desc = pd.DataFrame(describe(registry.load_pcr(info["version"])))
 desc = desc.reindex(desc["effect_1sd"].abs().sort_values(ascending=False).index).head(8)
 mae_lin = k.get("pcr_mae", float("nan"))
+share = f"{total:.1%}".replace(".", ",")
 st.caption(f"Модель PCA + линейная регрессия ({info['version']}, 14 компонент) объясняет прогноз; MAE на порции "
            f"{num(mae_lin)} USD против {num(k['model_mae'])} у итоговой модели. Пять компонент описывают "
-           f"{total:.1%} разброса признаков обучающей выборки".replace(".", ",", 1))
+           f"{share} разброса признаков обучающей выборки")
 st.dataframe(pd.DataFrame({
     "Компонента": desc["pc"], "Доля дисперсии": desc["var"].map(lambda v: f"{v:.1%}".replace(".", ",")),
     "Доход при +1 ст. откл.": desc["effect_1sd"].map(lambda v: f"{v:+.1%}".replace(".", ",")),

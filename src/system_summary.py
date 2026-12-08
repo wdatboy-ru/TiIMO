@@ -23,8 +23,8 @@ def main():
            "model_versions": q("SELECT * FROM model_versions"),
            "counts": {t: q(f"SELECT batch_id, COUNT(*) AS n FROM {t} GROUP BY batch_id")
                       for t in storage.BATCH_TABLES},
-           "attention_batch_04": q("SELECT COUNT(*) AS n, SUM(low_accuracy) AS low FROM predictions "
-                                   "WHERE batch_id = 'batch_04' AND fact_usd < 0.75 * pred_usd"),
+           "attention_batch_t4": q("SELECT COUNT(*) AS n, SUM(low_accuracy) AS low FROM predictions "
+                                   "WHERE batch_id = 'batch_t4' AND fact_usd < 0.75 * pred_usd"),
            "current": registry.current_info()}
     for v in ("v2",):
         if (registry.MODELS / f"model_{v}.json").exists():
