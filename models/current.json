@@ -1,12 +1,12 @@
 {
- "version": "v2",
- "file": "models/model_v2.joblib",
+ "version": "v1",
+ "file": "models/model_v1.joblib",
  "band": [
-  0.592,
-  1.885
+  0.575,
+  1.896
  ],
- "test_mae": 31120.086163437893,
- "since": "2026-12-08T00:19:11",
- "reason": "выбрана вручную",
- "previous": "v1"
+ "test_mae": 31735.689383130277,
+ "since": "2026-12-08T09:54:02",
+ "reason": "откат с v2",
+ "previous": "v2"
 }

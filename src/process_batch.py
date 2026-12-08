@@ -146,8 +146,13 @@ def process(con, file, allow_retrain=True):
            "duration_s": round(duration, 2), "model": info["version"], "alerts": len(alerts)}
 
     # переобучение: по сигналу мониторинга или после накопления новых размеченных анкет
-    trained_on = set(registry.card(info["version"]).get("data", {}).get("batches", [])) \
-        if isinstance(registry.card(info["version"]).get("data"), dict) else set()
+    # анкеты, на которых уже учились действующая модель и последний претендент (даже отклоненный),
+    # повторно не считаются: иначе после отказа переобучение запускалось бы на каждой порции
+    def used(version):
+        data = registry.card(version).get("data")
+        return set(data.get("batches", [])) if isinstance(data, dict) else set()
+    last = storage.read(con, "SELECT version FROM model_versions ORDER BY trained_at DESC LIMIT 1")["version"]
+    trained_on = used(info["version"]) | (used(last[0]) if len(last) else set())
     new_rows = storage.read(con, "SELECT batch_id, COUNT(*) AS n FROM records WHERE part = 'batch' "
                                  "AND log_salary IS NOT NULL GROUP BY batch_id")
     new_rows = int(new_rows.loc[~new_rows["batch_id"].isin(trained_on), "n"].sum())

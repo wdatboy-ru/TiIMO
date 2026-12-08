@@ -1,26 +1,44 @@
 {
  "health": {
   "status": "ok",
-  "model_version": "v2",
-  "since": "2026-12-08T00:18:51",
+  "model_version": "v1",
+  "since": "2026-12-08T09:53:21",
   "db": "/Users/wdatboy/Documents/ТиИМО/IT_Salary_PCA/data/system/system.db",
   "db_exists": true
  },
  "predict": {
-  "model_version": "v2",
-  "prediction_usd": 95415.0,
+  "model_version": "v1",
+  "prediction_usd": 94721.0,
   "band_usd": [
-   56486.0,
-   179858.0
+   54465.0,
+   179591.0
   ],
   "low_accuracy": false,
   "components": {
-   "PC1": -0.651,
-   "PC2": -0.769,
-   "PC3": 0.685,
-   "PC4": -0.412,
-   "PC5": 1.512
+   "PC1": -0.736,
+   "PC2": -0.529,
+   "PC3": -0.695,
+   "PC4": 0.283,
+   "PC5": -0.969
   },
+  "linear_model_usd": 105857.0,
+  "explanation": [
+   {
+    "pc": "PC10",
+    "share_pct": 43.9,
+    "top": "country_index +0.68, org_size_log -0.47, edu_level +0.33"
+   },
+   {
+    "pc": "PC7",
+    "share_pct": -29.7,
+    "top": "edu_level +0.67, country_index -0.46, lang_go +0.41"
+   },
+   {
+    "pc": "PC11",
+    "share_pct": 23.5,
+    "top": "exp_early +0.77, exp_late -0.37, n_languages -0.31"
+   }
+  ],
   "note": "вилка накрывает 80 % фактических доходов похожих профилей"
  },
  "predict_bad": {
@@ -39,26 +57,86 @@
   }
  },
  "predict_atlantis": {
-  "model_version": "v2",
-  "prediction_usd": 44319.0,
+  "model_version": "v1",
+  "prediction_usd": 45855.0,
   "band_usd": [
-   26237.0,
-   83541.0
+   26366.0,
+   86940.0
   ],
   "low_accuracy": true,
   "components": {
-   "PC1": -0.933,
-   "PC2": -0.967,
-   "PC3": 0.179,
-   "PC4": -0.051,
-   "PC5": 1.812
+   "PC1": -0.991,
+   "PC2": -0.309,
+   "PC3": -0.974,
+   "PC4": 0.046,
+   "PC5": -0.767
   },
+  "linear_model_usd": 43835.0,
+  "explanation": [
+   {
+    "pc": "PC7",
+    "share_pct": -39.0,
+    "top": "edu_level +0.67, country_index -0.46, lang_go +0.41"
+   },
+   {
+    "pc": "PC1",
+    "share_pct": -19.8,
+    "top": "work_exp +0.46, years_code +0.45, age +0.43"
+   },
+   {
+    "pc": "PC11",
+    "share_pct": 24.0,
+    "top": "exp_early +0.77, exp_late -0.37, n_languages -0.31"
+   }
+  ],
   "note": "страна с малым числом анкет в обучении, прогноз по группе «Другие»"
+ },
+ "after_use_health": {
+  "status": "ok",
+  "model_version": "v2",
+  "since": "2026-12-08T09:54:02",
+  "db": "/Users/wdatboy/Documents/ТиИМО/IT_Salary_PCA/data/system/system.db",
+  "db_exists": true
+ },
+ "after_use_predict": {
+  "model_version": "v2",
+  "prediction_usd": 92375.0,
+  "band_usd": [
+   54778.0,
+   172556.0
+  ],
+  "low_accuracy": false,
+  "components": {
+   "PC1": -0.658,
+   "PC2": -0.748,
+   "PC3": 0.69,
+   "PC4": 0.42,
+   "PC5": 1.525
+  },
+  "linear_model_usd": 110670.0,
+  "explanation": [
+   {
+    "pc": "PC9",
+    "share_pct": 57.5,
+    "top": "country_index +0.77, org_size_log -0.42, lang_bash -0.26"
+   },
+   {
+    "pc": "PC3",
+    "share_pct": 25.9,
+    "top": "org_size_log +0.56, lang_php -0.51, country_index +0.34"
+   },
+   {
+    "pc": "PC10",
+    "share_pct": 22.0,
+    "top": "exp_early +0.76, exp_late -0.35, n_languages -0.33"
+   }
+  ],
+  "note": "вилка накрывает 80 % фактических доходов похожих профилей"
  },
  "after_rollback_health": {
   "status": "ok",
   "model_version": "v1",
-  "since": "2026-12-08T00:19:11",
+  "since": "2026-12-08T09:54:02",
   "db": "/Users/wdatboy/Documents/ТиИМО/IT_Salary_PCA/data/system/system.db",
   "db_exists": true
  },
@@ -77,26 +155,38 @@
    "PC4": 0.283,
    "PC5": -0.969
   },
+  "linear_model_usd": 105857.0,
+  "explanation": [
+   {
+    "pc": "PC10",
+    "share_pct": 43.9,
+    "top": "country_index +0.68, org_size_log -0.47, edu_level +0.33"
+   },
+   {
+    "pc": "PC7",
+    "share_pct": -29.7,
+    "top": "edu_level +0.67, country_index -0.46, lang_go +0.41"
+   },
+   {
+    "pc": "PC11",
+    "share_pct": 23.5,
+    "top": "exp_early +0.77, exp_late -0.37, n_languages -0.31"
+   }
+  ],
   "note": "вилка накрывает 80 % фактических доходов похожих профилей"
  },
- "after_restore_health": {
-  "status": "ok",
-  "model_version": "v2",
-  "since": "2026-12-08T00:19:11",
-  "db": "/Users/wdatboy/Documents/ТиИМО/IT_Salary_PCA/data/system/system.db",
-  "db_exists": true
- },
  "metrics": {
-  "batch": "batch_04",
-  "model_version": "v2",
+  "batch": "batch_t4",
+  "model_version": "v1",
   "alerts": [],
   "kpi_sample": {
-   "median_usd": 81210.0,
-   "n_with_salary": 1679.0,
-   "under_share": 0.1894,
-   "exp_premium": 1.3855,
-   "pca_var_k": 0.6183,
-   "model_mae": 29230.8347
+   "median_usd": 77865.0,
+   "n_with_salary": 1354.0,
+   "under_share": 0.2038,
+   "exp_premium": 1.4421,
+   "pca_var_k": 0.6023,
+   "model_mae": 29871.2696,
+   "pcr_mae": 30716.0459
   }
  }
 }

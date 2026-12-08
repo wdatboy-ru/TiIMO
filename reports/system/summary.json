@@ -4,7 +4,7 @@
    "batch_id": "initial",
    "file": "data/initial/initial.csv",
    "md5": "bec7205adc96457f1b27cb8da6a2cbcd",
-   "loaded_at": "2026-12-08T00:18:34",
+   "loaded_at": "2026-12-08T09:53:21",
    "rows_raw": NaN,
    "rows_pro": 9943.0,
    "rows_with_salary": 9943.0,
@@ -12,540 +12,564 @@
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_01",
-   "file": "data/incoming/batch_01.csv",
-   "md5": "4d4dae96e35bcc64b0cf68d92fd2cfc5",
-   "loaded_at": "2026-12-08T00:18:36",
+   "batch_id": "batch_t1",
+   "file": "data/incoming_time/batch_t1.csv",
+   "md5": "0e74005a43afafd57af1ec5b2a1d138e",
+   "loaded_at": "2026-12-08T09:53:23",
    "rows_raw": 4919.0,
-   "rows_pro": 2855.0,
-   "rows_with_salary": 1625.0,
+   "rows_pro": 2980.0,
+   "rows_with_salary": 1993.0,
    "status": "принята",
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_02",
-   "file": "data/incoming/batch_02.csv",
-   "md5": "0faf57886b26fe28a3a1560cc8096bd7",
-   "loaded_at": "2026-12-08T00:18:42",
+   "batch_id": "batch_t2",
+   "file": "data/incoming_time/batch_t2.csv",
+   "md5": "935936329cfb33cf34dbcc083f80854e",
+   "loaded_at": "2026-12-08T09:53:29",
    "rows_raw": 4919.0,
-   "rows_pro": 2873.0,
-   "rows_with_salary": 1633.0,
+   "rows_pro": 2902.0,
+   "rows_with_salary": 1700.0,
    "status": "принята",
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_03",
-   "file": "data/incoming/batch_03.csv",
-   "md5": "18a47793c43d6acdb40e21667eea4ee5",
-   "loaded_at": "2026-12-08T00:18:48",
+   "batch_id": "batch_t3",
+   "file": "data/incoming_time/batch_t3.csv",
+   "md5": "1d7c8e416e9fb1c1ef0124c8d9ee99e1",
+   "loaded_at": "2026-12-08T09:53:34",
    "rows_raw": 4919.0,
-   "rows_pro": 2853.0,
-   "rows_with_salary": 1650.0,
+   "rows_pro": 2810.0,
+   "rows_with_salary": 1540.0,
    "status": "принята",
    "model_version": "v1"
   },
   {
    "batch_id": "corrupted_batch",
-   "file": "data/demo/corrupted_batch.csv",
-   "md5": "544a574eb51586c33eff7a28d92c913f",
-   "loaded_at": "2026-12-08T00:18:57",
+   "file": "data/demo_time/corrupted_batch.csv",
+   "md5": "1efa45a23d45b887b2e8e88b90c651d0",
+   "loaded_at": "2026-12-08T09:53:43",
    "rows_raw": 300.0,
    "rows_pro": NaN,
    "rows_with_salary": NaN,
    "status": "отклонена",
-   "model_version": "v2"
+   "model_version": "v1"
   },
   {
-   "batch_id": "batch_04",
-   "file": "data/incoming/batch_04.csv",
-   "md5": "6407d74617e652f57eb0bafd2b9146a0",
-   "loaded_at": "2026-12-08T00:19:10",
+   "batch_id": "batch_t4",
+   "file": "data/incoming_time/batch_t4.csv",
+   "md5": "16463d68a7c32cd5eb888e1994978230",
+   "loaded_at": "2026-12-08T09:53:56",
    "rows_raw": 4919.0,
-   "rows_pro": 2862.0,
-   "rows_with_salary": 1679.0,
+   "rows_pro": 2751.0,
+   "rows_with_salary": 1354.0,
    "status": "принята",
-   "model_version": "v2"
+   "model_version": "v1"
   }
  ],
  "kpi": [
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "kpi": "n_with_salary",
-   "value": 1625.0,
+   "value": 1993.0,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "kpi": "median_usd",
-   "value": 81038.00000000003,
+   "value": 87010.99999999991,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "kpi": "under_share",
-   "value": 0.216,
+   "value": 0.18665328650275967,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "kpi": "exp_premium",
-   "value": 1.4361885116617517,
+   "value": 1.430570460386175,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "kpi": "pca_var_k",
-   "value": 0.6108957909670685,
+   "value": 0.6148178007085785,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
+   "kpi": "pcr_mae",
+   "value": 34011.09888084101,
+   "model_version": "v1"
+  },
+  {
+   "batch_id": "batch_t1",
    "kpi": "model_mae",
-   "value": 30723.97156328105,
+   "value": 33043.17712414345,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "kpi": "model_medape",
-   "value": 0.2658661735468241,
+   "value": 0.250184039874344,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "kpi": "model_mape",
-   "value": 0.7214572212953815,
+   "value": 0.5537500973464697,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "kpi": "model_r2_log",
-   "value": 0.6126048661179628,
+   "value": 0.6303852099796623,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "kpi": "model_bias",
-   "value": 1.0226465225597663,
+   "value": 1.0401667078754848,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "kpi": "model_under_share",
-   "value": 0.216,
+   "value": 0.18665328650275967,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "kpi": "model_in_band",
-   "value": 0.808,
+   "value": 0.8294029101856498,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "kpi": "psi_country",
-   "value": 0.009174338542539018,
+   "value": 0.021741260255461452,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "kpi": "psi_work_exp",
-   "value": 0.004850712066709104,
+   "value": 0.014138628025864615,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "kpi": "psi_years_code",
-   "value": 0.011596819357991386,
+   "value": 0.016141110338759382,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "kpi": "psi_org_size_log",
-   "value": 0.010267309439594755,
+   "value": 0.0023657416196710534,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "kpi": "psi_remote",
-   "value": 0.001478718637671496,
+   "value": 0.00016341848513822828,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "kpi": "psi_age",
-   "value": 0.002582573273005602,
+   "value": 0.004364131010736742,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "kpi": "pca_var_ref",
    "value": 0.619669478783321,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "kpi": "n_with_salary",
-   "value": 1633.0,
+   "value": 1700.0,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "kpi": "median_usd",
    "value": 81210.00000000001,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "kpi": "under_share",
-   "value": 0.20943049601959585,
+   "value": 0.20411764705882354,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "kpi": "exp_premium",
-   "value": 1.4337615356442344,
+   "value": 1.4336788979134563,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "kpi": "pca_var_k",
-   "value": 0.6028701239172853,
+   "value": 0.6005068932901286,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
+   "kpi": "pcr_mae",
+   "value": 33180.511628381995,
+   "model_version": "v1"
+  },
+  {
+   "batch_id": "batch_t2",
    "kpi": "model_mae",
-   "value": 33643.27896408966,
+   "value": 32148.943383794794,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "kpi": "model_medape",
-   "value": 0.2611213791215479,
+   "value": 0.2586461885689286,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "kpi": "model_mape",
-   "value": 0.6418987969646066,
+   "value": 0.8166563278856093,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "kpi": "model_r2_log",
-   "value": 0.6319472270184889,
+   "value": 0.5702056888192338,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "kpi": "model_bias",
-   "value": 1.0308668762315758,
+   "value": 1.0326642540542736,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "kpi": "model_under_share",
-   "value": 0.20943049601959585,
+   "value": 0.20411764705882354,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "kpi": "model_in_band",
-   "value": 0.8003674219228414,
+   "value": 0.8029411764705883,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "kpi": "psi_country",
-   "value": 0.01964311290296835,
+   "value": 0.014727859711164203,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "kpi": "psi_work_exp",
-   "value": 0.005446353121981996,
+   "value": 0.004416755904293536,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "kpi": "psi_years_code",
-   "value": 0.007723220017632191,
+   "value": 0.005096445899435456,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "kpi": "psi_org_size_log",
-   "value": 0.004767844043259516,
+   "value": 0.007634343085620086,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "kpi": "psi_remote",
-   "value": 0.0032660995001159024,
+   "value": 0.0009087314764201828,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "kpi": "psi_age",
-   "value": 0.00588068366750392,
+   "value": 0.004200142277473958,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "kpi": "pca_var_ref",
    "value": 0.619669478783321,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "kpi": "n_with_salary",
-   "value": 1650.0,
+   "value": 1540.0,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "kpi": "median_usd",
-   "value": 81210.00000000001,
+   "value": 72866.50000000004,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "kpi": "under_share",
-   "value": 0.19575757575757577,
+   "value": 0.22597402597402597,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "kpi": "exp_premium",
-   "value": 1.4389630346121374,
+   "value": 1.4349949478582378,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "kpi": "pca_var_k",
-   "value": 0.6042059912641037,
+   "value": 0.5982562392854858,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
+   "kpi": "pcr_mae",
+   "value": 28992.904243370747,
+   "model_version": "v1"
+  },
+  {
+   "batch_id": "batch_t3",
    "kpi": "model_mae",
-   "value": 30459.698846094354,
+   "value": 28267.351520780983,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "kpi": "model_medape",
-   "value": 0.2506863680088419,
+   "value": 0.2703790732556224,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "kpi": "model_mape",
-   "value": 0.671880279198634,
+   "value": 0.6587275078178757,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "kpi": "model_r2_log",
-   "value": 0.6002167600694619,
+   "value": 0.6411796559533385,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "kpi": "model_bias",
-   "value": 1.0520929466058044,
+   "value": 1.0275926821253725,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "kpi": "model_under_share",
-   "value": 0.19575757575757577,
+   "value": 0.22597402597402597,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "kpi": "model_in_band",
-   "value": 0.8175757575757576,
+   "value": 0.8045454545454546,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "kpi": "psi_country",
-   "value": 0.010686549492719842,
+   "value": 0.035597452954403815,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "kpi": "psi_work_exp",
-   "value": 0.0029760123270847656,
+   "value": 0.027601626037602217,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "kpi": "psi_years_code",
-   "value": 0.008320361328248134,
+   "value": 0.03348525883054347,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "kpi": "psi_org_size_log",
-   "value": 0.0017759051830009056,
+   "value": 0.0026342376105121675,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "kpi": "psi_remote",
-   "value": 0.002007178404313692,
+   "value": 0.008219203265190253,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "kpi": "psi_age",
-   "value": 0.003543738298480865,
+   "value": 0.024977061509243,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "kpi": "pca_var_ref",
    "value": 0.619669478783321,
    "model_version": "v1"
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "kpi": "n_with_salary",
-   "value": 1679.0,
-   "model_version": "v2"
+   "value": 1354.0,
+   "model_version": "v1"
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "kpi": "median_usd",
-   "value": 81210.00000000001,
-   "model_version": "v2"
+   "value": 77865.00000000006,
+   "model_version": "v1"
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "kpi": "under_share",
-   "value": 0.1893984514592019,
-   "model_version": "v2"
+   "value": 0.2038404726735598,
+   "model_version": "v1"
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "kpi": "exp_premium",
-   "value": 1.385466433790389,
-   "model_version": "v2"
+   "value": 1.4421299618654229,
+   "model_version": "v1"
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "kpi": "pca_var_k",
-   "value": 0.6183043176884689,
-   "model_version": "v2"
+   "value": 0.602334400135246,
+   "model_version": "v1"
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
+   "kpi": "pcr_mae",
+   "value": 30716.045945791353,
+   "model_version": "v1"
+  },
+  {
+   "batch_id": "batch_t4",
    "kpi": "model_mae",
-   "value": 29230.83466938556,
-   "model_version": "v2"
+   "value": 29871.26964443909,
+   "model_version": "v1"
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "kpi": "model_medape",
-   "value": 0.2526930446124937,
-   "model_version": "v2"
+   "value": 0.2547528930629653,
+   "model_version": "v1"
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "kpi": "model_mape",
-   "value": 0.6160044410588208,
-   "model_version": "v2"
+   "value": 0.6582873161420536,
+   "model_version": "v1"
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "kpi": "model_r2_log",
-   "value": 0.626001300973976,
-   "model_version": "v2"
+   "value": 0.6105808088119093,
+   "model_version": "v1"
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "kpi": "model_bias",
-   "value": 1.0437925367979506,
-   "model_version": "v2"
+   "value": 1.0413692521423195,
+   "model_version": "v1"
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "kpi": "model_under_share",
-   "value": 0.1893984514592019,
-   "model_version": "v2"
+   "value": 0.2038404726735598,
+   "model_version": "v1"
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "kpi": "model_in_band",
-   "value": 0.8123883263847528,
-   "model_version": "v2"
+   "value": 0.8020679468242246,
+   "model_version": "v1"
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "kpi": "psi_country",
-   "value": 0.013890633595902323,
-   "model_version": "v2"
+   "value": 0.023881521188545314,
+   "model_version": "v1"
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "kpi": "psi_work_exp",
-   "value": 0.005926538734877873,
-   "model_version": "v2"
+   "value": 0.005588911911829333,
+   "model_version": "v1"
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "kpi": "psi_years_code",
-   "value": 0.010368645038355068,
-   "model_version": "v2"
+   "value": 0.009738373566717326,
+   "model_version": "v1"
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "kpi": "psi_org_size_log",
-   "value": 0.0031145259066364386,
-   "model_version": "v2"
+   "value": 0.007097208627026695,
+   "model_version": "v1"
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "kpi": "psi_remote",
-   "value": 0.011857186457454203,
-   "model_version": "v2"
+   "value": 0.00262601292603861,
+   "model_version": "v1"
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "kpi": "psi_age",
-   "value": 0.005829598534436582,
-   "model_version": "v2"
+   "value": 0.013254141413431989,
+   "model_version": "v1"
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "kpi": "pca_var_ref",
-   "value": 0.6356876720346544,
-   "model_version": "v2"
+   "value": 0.619669478783321,
+   "model_version": "v1"
   }
  ],
  "monitoring": [
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "level": "предметная область",
    "metric": "доля дисперсии 5 компонент",
-   "value": 0.6108957909670685,
+   "value": 0.6148178007085785,
    "threshold": "не ниже 0,520",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "level": "данные",
    "metric": "анкет с доходом",
-   "value": 1625.0,
+   "value": 1993.0,
    "threshold": "не меньше 1 000",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "level": "данные",
    "metric": "пропуски ключевых признаков",
    "value": 0.0,
@@ -554,124 +578,124 @@
    "reaction": ""
   },
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "level": "данные",
    "metric": "PSI страны",
-   "value": 0.009174338542539018,
+   "value": 0.021741260255461452,
    "threshold": "0,10 / 0,25",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "level": "данные",
    "metric": "PSI опыта",
-   "value": 0.004850712066709104,
+   "value": 0.014138628025864615,
    "threshold": "0,25",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "level": "данные",
    "metric": "PSI стажа программирования",
-   "value": 0.011596819357991386,
+   "value": 0.016141110338759382,
    "threshold": "0,25",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "level": "данные",
    "metric": "PSI размера компании",
-   "value": 0.010267309439594755,
+   "value": 0.0023657416196710534,
    "threshold": "0,25",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "level": "данные",
    "metric": "PSI формата работы",
-   "value": 0.001478718637671496,
+   "value": 0.00016341848513822828,
    "threshold": "0,25",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "level": "данные",
    "metric": "PSI возраста",
-   "value": 0.002582573273005602,
+   "value": 0.004364131010736742,
    "threshold": "0,25",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "level": "модель",
    "metric": "MAE, USD",
-   "value": 30723.97156328105,
+   "value": 33043.17712414345,
    "threshold": "не больше 34909",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "level": "модель",
    "metric": "факт / прогноз, медиана",
-   "value": 1.0226465225597663,
+   "value": 1.0401667078754848,
    "threshold": "0,90–1,10",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "level": "модель",
    "metric": "MedAPE",
-   "value": 0.2658661735468241,
+   "value": 0.250184039874344,
    "threshold": "не больше 0,30",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_01",
+   "batch_id": "batch_t1",
    "level": "техническое",
    "metric": "время обработки, с",
-   "value": 0.248107458000959,
+   "value": 0.26786675000039395,
    "threshold": "не больше 60",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "level": "предметная область",
    "metric": "изменение медианного дохода",
-   "value": 0.00212246106764713,
+   "value": -0.06666973141326848,
    "threshold": "±10 %",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "level": "предметная область",
    "metric": "доля дисперсии 5 компонент",
-   "value": 0.6028701239172853,
+   "value": 0.6005068932901286,
    "threshold": "не ниже 0,520",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "level": "данные",
    "metric": "анкет с доходом",
-   "value": 1633.0,
+   "value": 1700.0,
    "threshold": "не меньше 1 000",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "level": "данные",
    "metric": "пропуски ключевых признаков",
    "value": 0.0,
@@ -680,124 +704,124 @@
    "reaction": ""
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "level": "данные",
    "metric": "PSI страны",
-   "value": 0.01964311290296835,
+   "value": 0.014727859711164203,
    "threshold": "0,10 / 0,25",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "level": "данные",
    "metric": "PSI опыта",
-   "value": 0.005446353121981996,
+   "value": 0.004416755904293536,
    "threshold": "0,25",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "level": "данные",
    "metric": "PSI стажа программирования",
-   "value": 0.007723220017632191,
+   "value": 0.005096445899435456,
    "threshold": "0,25",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "level": "данные",
    "metric": "PSI размера компании",
-   "value": 0.004767844043259516,
+   "value": 0.007634343085620086,
    "threshold": "0,25",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "level": "данные",
    "metric": "PSI формата работы",
-   "value": 0.0032660995001159024,
+   "value": 0.0009087314764201828,
    "threshold": "0,25",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "level": "данные",
    "metric": "PSI возраста",
-   "value": 0.00588068366750392,
+   "value": 0.004200142277473958,
    "threshold": "0,25",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "level": "модель",
    "metric": "MAE, USD",
-   "value": 33643.27896408966,
+   "value": 32148.943383794794,
    "threshold": "не больше 34909",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "level": "модель",
    "metric": "факт / прогноз, медиана",
-   "value": 1.0308668762315758,
+   "value": 1.0326642540542736,
    "threshold": "0,90–1,10",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "level": "модель",
    "metric": "MedAPE",
-   "value": 0.2611213791215479,
+   "value": 0.2586461885689286,
    "threshold": "не больше 0,30",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_02",
+   "batch_id": "batch_t2",
    "level": "техническое",
    "metric": "время обработки, с",
-   "value": 0.25928312500036554,
+   "value": 0.295228083999973,
    "threshold": "не больше 60",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "level": "предметная область",
    "metric": "изменение медианного дохода",
-   "value": 0.0,
+   "value": -0.10273981036818092,
    "threshold": "±10 %",
-   "status": "норма",
-   "reaction": ""
+   "status": "предупреждение",
+   "reaction": "проверить состав порции и курс пересчета валют"
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "level": "предметная область",
    "metric": "доля дисперсии 5 компонент",
-   "value": 0.6042059912641037,
+   "value": 0.5982562392854858,
    "threshold": "не ниже 0,520",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "level": "данные",
    "metric": "анкет с доходом",
-   "value": 1650.0,
+   "value": 1540.0,
    "threshold": "не меньше 1 000",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "level": "данные",
    "metric": "пропуски ключевых признаков",
    "value": 0.0,
@@ -806,124 +830,124 @@
    "reaction": ""
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "level": "данные",
    "metric": "PSI страны",
-   "value": 0.010686549492719842,
+   "value": 0.035597452954403815,
    "threshold": "0,10 / 0,25",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "level": "данные",
    "metric": "PSI опыта",
-   "value": 0.0029760123270847656,
+   "value": 0.027601626037602217,
    "threshold": "0,25",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "level": "данные",
    "metric": "PSI стажа программирования",
-   "value": 0.008320361328248134,
+   "value": 0.03348525883054347,
    "threshold": "0,25",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "level": "данные",
    "metric": "PSI размера компании",
-   "value": 0.0017759051830009056,
+   "value": 0.0026342376105121675,
    "threshold": "0,25",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "level": "данные",
    "metric": "PSI формата работы",
-   "value": 0.002007178404313692,
+   "value": 0.008219203265190253,
    "threshold": "0,25",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "level": "данные",
    "metric": "PSI возраста",
-   "value": 0.003543738298480865,
+   "value": 0.024977061509243,
    "threshold": "0,25",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "level": "модель",
    "metric": "MAE, USD",
-   "value": 30459.698846094354,
+   "value": 28267.351520780983,
    "threshold": "не больше 34909",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "level": "модель",
    "metric": "факт / прогноз, медиана",
-   "value": 1.0520929466058044,
+   "value": 1.0275926821253725,
    "threshold": "0,90–1,10",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "level": "модель",
    "metric": "MedAPE",
-   "value": 0.2506863680088419,
+   "value": 0.2703790732556224,
    "threshold": "не больше 0,30",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_03",
+   "batch_id": "batch_t3",
    "level": "техническое",
    "metric": "время обработки, с",
-   "value": 0.2553237089996401,
+   "value": 0.25831541700245,
    "threshold": "не больше 60",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "level": "предметная область",
    "metric": "изменение медианного дохода",
-   "value": 0.0,
+   "value": 0.0685980526030483,
    "threshold": "±10 %",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "level": "предметная область",
    "metric": "доля дисперсии 5 компонент",
-   "value": 0.6183043176884689,
-   "threshold": "не ниже 0,536",
+   "value": 0.602334400135246,
+   "threshold": "не ниже 0,520",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "level": "данные",
    "metric": "анкет с доходом",
-   "value": 1679.0,
+   "value": 1354.0,
    "threshold": "не меньше 1 000",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "level": "данные",
    "metric": "пропуски ключевых признаков",
    "value": 0.0,
@@ -932,91 +956,91 @@
    "reaction": ""
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "level": "данные",
    "metric": "PSI страны",
-   "value": 0.013890633595902323,
+   "value": 0.023881521188545314,
    "threshold": "0,10 / 0,25",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "level": "данные",
    "metric": "PSI опыта",
-   "value": 0.005926538734877873,
+   "value": 0.005588911911829333,
    "threshold": "0,25",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "level": "данные",
    "metric": "PSI стажа программирования",
-   "value": 0.010368645038355068,
+   "value": 0.009738373566717326,
    "threshold": "0,25",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "level": "данные",
    "metric": "PSI размера компании",
-   "value": 0.0031145259066364386,
+   "value": 0.007097208627026695,
    "threshold": "0,25",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "level": "данные",
    "metric": "PSI формата работы",
-   "value": 0.011857186457454203,
+   "value": 0.00262601292603861,
    "threshold": "0,25",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "level": "данные",
    "metric": "PSI возраста",
-   "value": 0.005829598534436582,
+   "value": 0.013254141413431989,
    "threshold": "0,25",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "level": "модель",
    "metric": "MAE, USD",
-   "value": 29230.83466938556,
-   "threshold": "не больше 34232",
+   "value": 29871.26964443909,
+   "threshold": "не больше 34909",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "level": "модель",
    "metric": "факт / прогноз, медиана",
-   "value": 1.0437925367979506,
+   "value": 1.0413692521423195,
    "threshold": "0,90–1,10",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "level": "модель",
    "metric": "MedAPE",
-   "value": 0.2526930446124937,
+   "value": 0.2547528930629653,
    "threshold": "не больше 0,30",
    "status": "норма",
    "reaction": ""
   },
   {
-   "batch_id": "batch_04",
+   "batch_id": "batch_t4",
    "level": "техническое",
    "metric": "время обработки, с",
-   "value": 0.24678379100078018,
+   "value": 0.26226712499919813,
    "threshold": "не больше 60",
    "status": "норма",
    "reaction": ""
@@ -1025,79 +1049,79 @@
  "run_log": [
   {
    "run_id": 1,
-   "started_at": "2026-12-08T00:18:36",
-   "batch_id": "batch_01",
-   "file": "data/incoming/batch_01.csv",
+   "started_at": "2026-12-08T09:53:23",
+   "batch_id": "batch_t1",
+   "file": "data/incoming_time/batch_t1.csv",
    "status": "принята",
-   "rows": 2595,
-   "duration_s": 0.27,
+   "rows": 2824,
+   "duration_s": 0.292,
    "model_version": "v1",
    "message": "нарушений нет"
   },
   {
    "run_id": 2,
-   "started_at": "2026-12-08T00:18:42",
-   "batch_id": "batch_02",
-   "file": "data/incoming/batch_02.csv",
+   "started_at": "2026-12-08T09:53:29",
+   "batch_id": "batch_t2",
+   "file": "data/incoming_time/batch_t2.csv",
    "status": "принята",
-   "rows": 2626,
-   "duration_s": 0.281,
+   "rows": 2658,
+   "duration_s": 0.318,
    "model_version": "v1",
    "message": "нарушений нет"
   },
   {
    "run_id": 3,
-   "started_at": "2026-12-08T00:18:48",
-   "batch_id": "batch_03",
-   "file": "data/incoming/batch_03.csv",
+   "started_at": "2026-12-08T09:53:34",
+   "batch_id": "batch_t3",
+   "file": "data/incoming_time/batch_t3.csv",
    "status": "принята",
-   "rows": 2633,
-   "duration_s": 0.278,
+   "rows": 2541,
+   "duration_s": 0.281,
+   "model_version": "v1",
+   "message": "изменение медианного дохода: предупреждение"
+  },
+  {
+   "run_id": 4,
+   "started_at": "2026-12-08T09:53:37",
+   "batch_id": "batch_t3",
+   "file": "data/incoming_time/batch_t3.csv",
+   "status": "переобучение",
+   "rows": 12746,
+   "duration_s": 0.0,
+   "model_version": "v2",
+   "message": "плановое: 5233 новых размеченных анкет; претендент v2 не заменяет"
+  },
+  {
+   "run_id": 5,
+   "started_at": "2026-12-08T09:53:43",
+   "batch_id": "corrupted_batch",
+   "file": "data/demo_time/corrupted_batch.csv",
+   "status": "отклонена",
+   "rows": 300,
+   "duration_s": 0.043,
+   "model_version": "v1",
+   "message": "Q2: пустых 0, повторов 2, уже загружены 3; Q6: доля неизвестных категорий больше 5%: {'RemoteWork': 0.083}"
+  },
+  {
+   "run_id": 6,
+   "started_at": "2026-12-08T09:53:44",
+   "batch_id": "batch_t4",
+   "file": "data/incoming_time/batch_t4.csv",
+   "status": "принята",
+   "rows": 2448,
+   "duration_s": 0.268,
    "model_version": "v1",
    "message": "нарушений нет"
   },
   {
-   "run_id": 4,
-   "started_at": "2026-12-08T00:18:51",
-   "batch_id": "batch_03",
-   "file": "data/incoming/batch_03.csv",
-   "status": "переобучение",
-   "rows": 12339,
-   "duration_s": 0.0,
-   "model_version": "v2",
-   "message": "плановое: 4908 новых размеченных анкет; претендент v2 заменяет действующую"
-  },
-  {
-   "run_id": 5,
-   "started_at": "2026-12-08T00:18:57",
-   "batch_id": "corrupted_batch",
-   "file": "data/demo/corrupted_batch.csv",
-   "status": "отклонена",
-   "rows": 300,
-   "duration_s": 0.042,
-   "model_version": "v2",
-   "message": "Q2: пустых 0, повторов 2, уже загружены 3; Q6: доля неизвестных категорий больше 5%: {'RemoteWork': 0.084}"
-  },
-  {
-   "run_id": 6,
-   "started_at": "2026-12-08T00:18:58",
-   "batch_id": "batch_04",
-   "file": "data/incoming/batch_04.csv",
-   "status": "принята",
-   "rows": 2617,
-   "duration_s": 0.295,
-   "model_version": "v2",
-   "message": "нарушений нет"
-  },
-  {
    "run_id": 7,
-   "started_at": "2026-12-08T00:19:10",
-   "batch_id": "batch_04",
-   "file": "data/incoming/batch_04.csv",
+   "started_at": "2026-12-08T09:53:56",
+   "batch_id": "batch_t4",
+   "file": "data/incoming_time/batch_t4.csv",
    "status": "принята",
-   "rows": 2617,
-   "duration_s": 0.269,
-   "model_version": "v2",
+   "rows": 2448,
+   "duration_s": 0.282,
+   "model_version": "v1",
    "message": "нарушений нет"
   }
  ],
@@ -1118,35 +1142,35 @@
   },
   {
    "version": "v2",
-   "trained_at": "2026-12-08T00:18:50",
-   "train_rows": 12339,
-   "data": "{\"initial_train_rows\": 7954, \"batches\": [\"batch_01\", \"batch_02\", \"batch_03\"], \"batch_rows\": 4385, \"holdout\": \"30% порции batch_03 (523 анкет)\"}",
-   "holdout": "30% порции batch_03 (523 анкет)",
-   "mae_new": 31867.335430672218,
-   "mae_cur": 32492.640743892647,
-   "bias_new": 1.0902514363651488,
-   "bias_cur": 1.0954661544716167,
-   "test_mae_new": 31120.086163437893,
+   "trained_at": "2026-12-08T09:53:37",
+   "train_rows": 12746,
+   "data": "{\"initial_train_rows\": 7954, \"batches\": [\"batch_t1\", \"batch_t2\", \"batch_t3\"], \"batch_rows\": 4792, \"holdout\": \"30% порции batch_t3 (441 анкет)\"}",
+   "holdout": "30% порции batch_t3 (441 анкет)",
+   "mae_new": 27588.04397279269,
+   "mae_cur": 28078.36549101343,
+   "bias_new": 1.0790446841984411,
+   "bias_cur": 1.0750564403455267,
+   "test_mae_new": 31119.982956308282,
    "test_mae_cur": 31735.689383130277,
-   "decision": "заменяет действующую"
+   "decision": "не заменяет"
   }
  ],
  "counts": {
   "raw_ids": [
    {
-    "batch_id": "batch_01",
+    "batch_id": "batch_t1",
     "n": 4919
    },
    {
-    "batch_id": "batch_02",
+    "batch_id": "batch_t2",
     "n": 4919
    },
    {
-    "batch_id": "batch_03",
+    "batch_id": "batch_t3",
     "n": 4919
    },
    {
-    "batch_id": "batch_04",
+    "batch_id": "batch_t4",
     "n": 4919
    },
    {
@@ -1156,20 +1180,20 @@
   ],
   "records": [
    {
-    "batch_id": "batch_01",
-    "n": 2595
+    "batch_id": "batch_t1",
+    "n": 2824
    },
    {
-    "batch_id": "batch_02",
-    "n": 2626
+    "batch_id": "batch_t2",
+    "n": 2658
    },
    {
-    "batch_id": "batch_03",
-    "n": 2633
+    "batch_id": "batch_t3",
+    "n": 2541
    },
    {
-    "batch_id": "batch_04",
-    "n": 2617
+    "batch_id": "batch_t4",
+    "n": 2448
    },
    {
     "batch_id": "initial",
@@ -1178,100 +1202,100 @@
   ],
   "predictions": [
    {
-    "batch_id": "batch_01",
-    "n": 2595
+    "batch_id": "batch_t1",
+    "n": 2824
    },
    {
-    "batch_id": "batch_02",
-    "n": 2626
+    "batch_id": "batch_t2",
+    "n": 2658
    },
    {
-    "batch_id": "batch_03",
-    "n": 2633
+    "batch_id": "batch_t3",
+    "n": 2541
    },
    {
-    "batch_id": "batch_04",
-    "n": 2617
+    "batch_id": "batch_t4",
+    "n": 2448
    }
   ],
   "kpi_history": [
    {
-    "batch_id": "batch_01",
-    "n": 19
+    "batch_id": "batch_t1",
+    "n": 20
    },
    {
-    "batch_id": "batch_02",
-    "n": 19
+    "batch_id": "batch_t2",
+    "n": 20
    },
    {
-    "batch_id": "batch_03",
-    "n": 19
+    "batch_id": "batch_t3",
+    "n": 20
    },
    {
-    "batch_id": "batch_04",
-    "n": 19
+    "batch_id": "batch_t4",
+    "n": 20
    }
   ],
   "country_kpi": [
    {
-    "batch_id": "batch_01",
+    "batch_id": "batch_t1",
+    "n": 96
+   },
+   {
+    "batch_id": "batch_t2",
+    "n": 96
+   },
+   {
+    "batch_id": "batch_t3",
     "n": 87
    },
    {
-    "batch_id": "batch_02",
-    "n": 100
-   },
-   {
-    "batch_id": "batch_03",
-    "n": 90
-   },
-   {
-    "batch_id": "batch_04",
-    "n": 93
+    "batch_id": "batch_t4",
+    "n": 88
    }
   ],
   "monitoring": [
    {
-    "batch_id": "batch_01",
+    "batch_id": "batch_t1",
     "n": 13
    },
    {
-    "batch_id": "batch_02",
+    "batch_id": "batch_t2",
     "n": 14
    },
    {
-    "batch_id": "batch_03",
+    "batch_id": "batch_t3",
     "n": 14
    },
    {
-    "batch_id": "batch_04",
+    "batch_id": "batch_t4",
     "n": 14
    }
   ]
  },
  "attention_batch_04": [
   {
-   "n": 318,
-   "low": 91
+   "n": 0,
+   "low": null
   }
  ],
  "current": {
-  "version": "v2",
-  "file": "models/model_v2.joblib",
+  "version": "v1",
+  "file": "models/model_v1.joblib",
   "band": [
-   0.592,
-   1.885
+   0.575,
+   1.896
   ],
-  "test_mae": 31120.086163437893,
-  "since": "2026-12-08T00:19:11",
-  "reason": "выбрана вручную",
-  "previous": "v1"
+  "test_mae": 31735.689383130277,
+  "since": "2026-12-08T09:54:02",
+  "reason": "откат с v2",
+  "previous": "v2"
  },
  "card_v2": {
   "version": "v2",
-  "trained": "2026-12-08T00:18:50",
-  "git_commit": "39b9930",
-  "reason": "плановое: 4908 новых размеченных анкет",
+  "trained": "2026-12-08T09:53:37",
+  "git_commit": "8e5b246",
+  "reason": "плановое: 5233 новых размеченных анкет",
   "parent": "v1",
   "algorithm": "Градиентный бустинг (после подбора)",
   "params": {
@@ -1300,44 +1324,44 @@
   "data": {
    "initial_train_rows": 7954,
    "batches": [
-    "batch_01",
-    "batch_02",
-    "batch_03"
+    "batch_t1",
+    "batch_t2",
+    "batch_t3"
    ],
-   "batch_rows": 4385,
-   "holdout": "30% порции batch_03 (523 анкет)"
+   "batch_rows": 4792,
+   "holdout": "30% порции batch_t3 (441 анкет)"
   },
-  "train_rows": 12339,
+  "train_rows": 12746,
   "band": [
-   0.592,
-   1.885
+   0.593,
+   1.868
   ],
   "holdout_new": {
-   "n": 523,
-   "mae": 31867.335430672218,
-   "medape": 0.2707006699485546,
-   "mape": 0.5926252567759581,
-   "r2_log": 0.6057630038231687,
-   "bias": 1.0902514363651488,
-   "under_share": 0.1682600382409178
+   "n": 441,
+   "mae": 27588.04397279269,
+   "medape": 0.2664192623857021,
+   "mape": 0.5308314733636766,
+   "r2_log": 0.6704344460163192,
+   "bias": 1.0790446841984411,
+   "under_share": 0.18820861678004536
   },
   "holdout_cur": {
-   "n": 523,
-   "mae": 32492.640743892647,
-   "medape": 0.2789850789848699,
-   "mape": 0.6150202174912579,
-   "r2_log": 0.5775305139355154,
-   "bias": 1.0954661544716167,
-   "under_share": 0.18929254302103252
+   "n": 441,
+   "mae": 28078.36549101343,
+   "medape": 0.29489661962718977,
+   "mape": 0.5506062391436749,
+   "r2_log": 0.6559289466137785,
+   "bias": 1.0750564403455267,
+   "under_share": 0.21541950113378686
   },
   "test_new": {
    "n": 1989,
-   "mae": 31120.086163437893,
-   "medape": 0.25428239446349876,
-   "mape": 0.6671990798819429,
-   "r2_log": 0.6014136301025474,
-   "bias": 1.0157698771681463,
-   "under_share": 0.21367521367521367
+   "mae": 31119.982956308282,
+   "medape": 0.2565687677711669,
+   "mape": 0.6712119820164824,
+   "r2_log": 0.5995646978779829,
+   "bias": 1.019225343467842,
+   "under_share": 0.20764203117144295
   },
   "test_cur": {
    "n": 1989,
@@ -1348,6 +1372,6 @@
    "bias": 1.0174411631532247,
    "under_share": 0.21920563097033685
   },
-  "decision": "заменяет действующую"
+  "decision": "не заменяет"
  }
 }

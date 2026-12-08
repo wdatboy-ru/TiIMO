@@ -1,8 +1,8 @@
 {
  "requests": 300,
  "ok": 300,
- "p50_ms": 10.3,
- "p95_ms": 15.0,
- "max_ms": 46.6,
- "metrics_ms": 1.5
+ "p50_ms": 14.8,
+ "p95_ms": 19.0,
+ "max_ms": 37.0,
+ "metrics_ms": 1.6
 }
